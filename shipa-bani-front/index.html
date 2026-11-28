@@ -1508,13 +1508,15 @@ body:has([data-shipa-rules="true"]) #bk-scroll {
         </div>
       </div>
       <div>
-      <a data-map="home" href="{{ mapLinks.gis }}" target="_blank" rel="noopener" style="position:relative;display:block;height:{{ mapH }};overflow:hidden;border-radius:24px;border:1px solid rgba(59,47,42,.08);background:rgba(10,47,79,.06);">
-        <img src="brand/map.png" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
-        <span style="position:absolute;left:12px;bottom:12px;min-height:44px;padding:0 16px;border-radius:999px;background:#0A2F4F;color:#F9EFE3;display:inline-flex;align-items:center;font-size:14px;font-weight:600;">{{ contactMapGis }} ↗</span>
-      </a>
+      <div data-map="home" style="height:{{ mapH }};overflow:hidden;border-radius:24px;border:1px solid rgba(59,47,42,.08);background:rgba(10,47,79,.06);">
+        <iframe src="{{ mapLinks.widget }}" title="2GIS · {{ mapAddr }}" loading="lazy" style="display:block;width:100%;height:100%;border:0;"></iframe>
+      </div>
       <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px;font-size:14px;line-height:1.4;">
         <span style="color:rgba(10,47,79,.85);">{{ mapAddr }}</span>
-        <button onClick="{{ copyAddr }}" style="height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(10,47,79,.3);font-size:13px;font-weight:600;color:#0A2F4F;">{{ copyAddrLabel }}</button>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <a href="{{ mapLinks.gis }}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:#0A2F4F;color:#F9EFE3;font-size:14px;font-weight:600;">{{ contactMapGis }} ↗</a>
+          <button type="button" onClick="{{ copyAddr }}" style="min-height:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(10,47,79,.3);font-size:13px;font-weight:600;color:#0A2F4F;">{{ copyAddrLabel }}</button>
+        </div>
       </div>
       </div>
     </div>
@@ -2206,13 +2208,15 @@ body:has([data-shipa-rules="true"]) #bk-scroll {
   <div style="max-width:var(--wrap);margin:0 auto;padding:{{ pagePad }};">
     <div style="display:grid;grid-template-columns:{{ gridContacts }};gap:24px;align-items:stretch;">
       <div>
-      <a data-map="contacts" href="{{ mapLinks.gis }}" target="_blank" rel="noopener" style="position:relative;display:block;height:{{ mapH }};overflow:hidden;border-radius:24px;border:1px solid rgba(59,47,42,.08);background:rgba(10,47,79,.06);">
-        <img src="brand/map.png" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
-        <span style="position:absolute;left:12px;bottom:12px;min-height:44px;padding:0 16px;border-radius:999px;background:#0A2F4F;color:#F9EFE3;display:inline-flex;align-items:center;font-size:14px;font-weight:600;">{{ contactMapGis }} ↗</span>
-      </a>
+      <div data-map="contacts" style="height:{{ mapH }};overflow:hidden;border-radius:24px;border:1px solid rgba(59,47,42,.08);background:rgba(10,47,79,.06);">
+        <iframe src="{{ mapLinks.widget }}" title="2GIS · {{ mapAddr }}" loading="lazy" style="display:block;width:100%;height:100%;border:0;"></iframe>
+      </div>
       <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px;font-size:14px;line-height:1.4;">
         <span style="color:rgba(10,47,79,.85);">{{ mapAddr }}</span>
-        <button onClick="{{ copyAddr }}" style="height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(10,47,79,.3);font-size:13px;font-weight:600;color:#0A2F4F;">{{ copyAddrLabel }}</button>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <a href="{{ mapLinks.gis }}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:#0A2F4F;color:#F9EFE3;font-size:14px;font-weight:600;">{{ contactMapGis }} ↗</a>
+          <button type="button" onClick="{{ copyAddr }}" style="min-height:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(10,47,79,.3);font-size:13px;font-weight:600;color:#0A2F4F;">{{ copyAddrLabel }}</button>
+        </div>
       </div>
       </div>
       <div style="background:rgba(255,255,255,.5);border:1px solid rgba(59,47,42,.1);border-radius:20px;padding:32px 24px;display:flex;flex-direction:column;gap:24px;">
@@ -3264,6 +3268,11 @@ const HOURS={
     `VIP-дома можно снять на сутки: заезд в ${hh(CFG.daily.in)}, выезд в ${hh(CFG.daily.out)} на следующий день. Это отдельная цена, не почасовая.`];}};
 const paras=a=>typeof a==='function'?a():Array.isArray(a)?a:[a];
 const SHIPA_2GIS='https://2gis.kz/karaganda/geo/70000001119850521/73.176503,49.751467?inv_by=596fb839e1984abca7b75459150a248c&inv_ts=1795840182';
+const SHIPA_2GIS_WIDGET='https://widgets.2gis.com/widget?type=firmsonmap&options='+encodeURIComponent(JSON.stringify({
+  pos:{lat:49.751467,lon:73.176503,zoom:16},
+  opt:{city:'karaganda'},
+  org:'70000001119850521'
+}));
 const MAP0={lat:49.751467,lng:73.176503};
 // Фирменный знак: номера 1, 2 и 3 выводятся только во внешнем поле вокруг логотипа,
 // рядом с S-линией пара, дубовыми листьями и завитком над A соответственно.
@@ -3672,7 +3681,7 @@ class Component extends DCLogic {
   mapVals(wide){
     return {mapH:wide?'440px':'320px',mapAddr:this.state.lang==='KZ'?'Қарағанды қ., Жақан Смақов көшесі, 242':this.state.lang==='EN'?'242 Zhakan Smakov Street, Karaganda':ADDR,copyAddrLabel:this.state.lang==='KZ'?(this.state.addrCopied?'Көшірілді':'Мекенжайды көшіру'):(this.state.addrCopied?'Скопировано':'Скопировать адрес'),
       copyAddr:()=>{try{navigator.clipboard&&navigator.clipboard.writeText(this.state.lang==='KZ'?'Қарағанды қ., Жақан Смақов көшесі, 242':ADDR);}catch(e){}this.setState({addrCopied:true});clearTimeout(this._addrT);this._addrT=setTimeout(()=>this.setState({addrCopied:false}),1800);},
-      mapLinks:{gis:SHIPA_2GIS}};}
+      mapLinks:{gis:SHIPA_2GIS,widget:SHIPA_2GIS_WIDGET}};}
   carRef=React.createRef();galRef=React.createRef();stripRef=React.createRef();sheetRef=React.createRef();totalRef=React.createRef();
   headerRef=React.createRef();pillRef=React.createRef();pdRef=React.createRef();svcTabsRef=React.createRef();
   videoRef=React.createRef();
