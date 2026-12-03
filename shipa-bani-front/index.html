@@ -2530,25 +2530,6 @@ body:has([data-shipa-rules="true"]) #bk-scroll {
             <button onClick="{{ c.select }}" style="{{ c.style }}">{{ c.label }}</button>
           </sc-for>
         </div>
-        <!-- The Standard filter is intentionally viewable, but not bookable until launch. -->
-        <sc-if value="{{ bookingStandardSoon }}" hint-placeholder-val="{{ false }}">
-          <section aria-live="polite" aria-label="{{ bookingSoonHeading }}" style="position:relative;overflow:hidden;border-radius:24px;padding:clamp(24px,5vw,38px) clamp(20px,5vw,32px);background:linear-gradient(142deg,#102F48 0%,#0A2F4F 66%,#204763 100%);color:#F9EFE3;box-shadow:0 12px 32px rgba(10,47,79,.12);text-align:center;">
-            <div aria-hidden="true" style="position:absolute;width:220px;height:220px;border:1px solid rgba(249,239,227,.16);border-radius:50%;right:-94px;top:-108px;"></div>
-            <div aria-hidden="true" style="position:absolute;width:165px;height:165px;border:1px solid rgba(249,239,227,.1);border-radius:50%;left:-90px;bottom:-95px;"></div>
-            <div style="position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;">
-              <div style="width:64px;height:64px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(249,239,227,.2);border-radius:20px;background:rgba(249,239,227,.09);">
-                <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#E9B78B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M5 15.5 16 6l11 9.5V27H5V15.5Z"/><path d="M11.5 27V18h9v9"/><path d="m9 12 7-6 7 6"/>
-                </svg>
-              </div>
-              <div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:#E9B78B;">{{ bookingSoonKicker }}</div>
-              <h3 style="font-family:'Cormorant Garamond',serif;font-size:clamp(30px,6vw,40px);font-weight:600;line-height:1.08;letter-spacing:.02em;margin:0;">{{ bookingSoonHeading }}</h3>
-              <p style="margin:0;max-width:420px;font-size:15px;line-height:1.65;color:rgba(249,239,227,.84);">{{ bookingSoonDescription }}</p>
-              <button type="button" onClick="{{ bookingSoonShowVip }}" style="min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:10px;margin-top:10px;padding:0 24px;border-radius:999px;background:#C15C22;color:#fff;font-size:14px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.12);">{{ bookingSoonVipLabel }} <span aria-hidden="true">→</span></button>
-            </div>
-          </section>
-        </sc-if>
-        <sc-if value="{{ bookingShowVipResults }}" hint-placeholder-val="{{ true }}">
         <div style="display:flex;flex-direction:column;gap:12px;">
           <sc-for list="{{ step2Houses }}" as="h" hint-placeholder-count="4">
             <div style="{{ h.style }}">
@@ -2579,7 +2560,6 @@ body:has([data-shipa-rules="true"]) #bk-scroll {
             </div>
           </sc-for>
         </div>
-        </sc-if>
       </sc-if>
       </div>
     </sc-if>
@@ -3293,9 +3273,9 @@ const PAY_LINKS={kaspi:''}; // ссылка Kaspi Pay из админки (по�
 // Особые даты: свой тариф на дату или период. Формат: {from:'2026-12-31',to:'2027-01-01',rates:{VIP:{weNight:{rent,guest}},STANDARD:{…}}}
 const TARIFF_SPECIAL=[];
 const HOUSES=[
- {id:'dyhanie',n:'01',cat:'bigVip',name:'ДЫХАНИЕ',slogan:'Вдохни глубже',area:120,img:1,mat:'Светлый дуб, лён и матовый камень',art:'туманный хвойный лес',aroma:'эвкалипт и мята',ritual:'Парение здесь свежее и лёгкое, с травяным чаем после.',prog:1},
- {id:'sila',n:'02',cat:'midVip',name:'СИЛА',slogan:'Верни свою энергию',area:110,img:2,mat:'Тёмный дуб, сланец и чёрный металл',art:'скала',aroma:'кедр и можжевельник',ritual:'Хвойное парение и контрастное охлаждение в чане.',prog:2},
- {id:'balans',n:'03',cat:'smallVip',name:'БАЛАНС',slogan:'Найди своё равновесие',area:105,img:3,mat:'Травертин, орех, лён и бронза',art:'круг',aroma:'лаванда и сандал',ritual:'Мягкое расслабляющее парение без спешки.',prog:3},
+ {id:'dyhanie',n:'01',cat:'bigVip',name:'САПФИР',slogan:'Вдохни глубже',area:120,img:1,mat:'Светлый дуб, лён и матовый камень',art:'туманный хвойный лес',aroma:'эвкалипт и мята',ritual:'Парение здесь свежее и лёгкое, с травяным чаем после.',prog:1},
+ {id:'sila',n:'02',cat:'midVip',name:'ИЗУМРУД',slogan:'Верни свою энергию',area:110,img:2,mat:'Тёмный дуб, сланец и чёрный металл',art:'скала',aroma:'кедр и можжевельник',ritual:'Хвойное парение и контрастное охлаждение в чане.',prog:2},
+ {id:'balans',n:'03',cat:'smallVip',name:'РУБИН',slogan:'Найди своё равновесие',area:105,img:3,mat:'Травертин, орех, лён и бронза',art:'круг',aroma:'лаванда и сандал',ritual:'Мягкое расслабляющее парение без спешки.',prog:3},
  {id:'energiya',n:'04',cat:'smallStd',name:'ЭНЕРГИЯ',slogan:'Заряди батарейки',area:80,img:4,soon:true,mat:'Тёплый дуб, графит и янтарное стекло',art:'горный закат',aroma:'цитрус и хвоя',ritual:'Бодрящее парение с контрастом.',prog:0},
  {id:'svoboda',n:'05',cat:'bigStd',name:'СВОБОДА',slogan:'Оставь город за дверью',area:85,img:5,soon:true,mat:'Светлое дерево, лён и керамика',art:'степь Сарыарки',aroma:'степные травы и можжевельник',ritual:'Травяное парение и чай на террасе.',prog:1},
  {id:'lyogkost',n:'06',cat:'smallStd',name:'ЛЁГКОСТЬ',slogan:'Будь здесь и сейчас',area:75,img:6,soon:true,mat:'Ясень, молочный текстиль и светлый камень',art:'облака',aroma:'белый чай и бергамот',ritual:'Деликатное мягкое парение.',prog:3},
@@ -3345,25 +3325,25 @@ const SVC_FAQ=[{q:'Можно, если парюсь впервые?',a:'Да. �
 const EXTRAS=[{id:'program',name:'Парение - программу уточнит администратор',price:25000,from:true},{id:'table',name:'Накрыть стол к приезду',price:40000,from:true},{id:'kit',name:'Набор для парения: шапка, веник, рукавица',price:8000,from:false}];
 const FEATURES=[{name:'Парная',desc:'уютная атмосфера, липа и кедр'},{name:'Чан',desc:'горячая вода под открытым небом'},{name:'Комната отдыха',desc:'стол, диваны, тишина'},{name:'Терраса',desc:'своя, закрытая от соседей'},{name:'Душ и санузел',desc:'в каждом доме'},{name:'Кухонная зона',desc:'можно заказать стол заранее'}];
 const REVIEWS_EN = [
- {name:'Aigerim',date:'2 September',visit:'Visited BREATH · 4 hours · August',reply:{date:'3 September',text:'Aigerim, thank you! Preparing the table before our guests arrive is one of our favourite things. We hope to see you again.'},text:'We came after work in the evening, and the table had already been set for us. The steam room was warm and the outdoor hot tub was hot. We had complete privacy, with our own terrace and courtyard. Special thanks to the administrator for helping us plan our time between the steam room and hot tub, and for asking in advance whether we needed a bath whisk.'},
- {name:'Dmitry',date:'29 August',text:'We booked STRENGTH for a group of ten. The contrast between the steam room and the hot tub afterwards was exactly what we needed.'},
+ {name:'Aigerim',date:'2 September',visit:'Visited SAPPHIRE · 4 hours · August',reply:{date:'3 September',text:'Aigerim, thank you! Preparing the table before our guests arrive is one of our favourite things. We hope to see you again.'},text:'We came after work in the evening, and the table had already been set for us. The steam room was warm and the outdoor hot tub was hot. We had complete privacy, with our own terrace and courtyard. Special thanks to the administrator for helping us plan our time between the steam room and hot tub, and for asking in advance whether we needed a bath whisk.'},
+ {name:'Dmitry',date:'29 August',text:'We booked EMERALD for a group of ten. The contrast between the steam room and the hot tub afterwards was exactly what we needed.'},
  {name:'Madina and Timur',date:'24 August',text:'We came as a couple. Quiet surroundings, warm lighting and nothing unnecessary. We chose the gentle steam ritual and will definitely return.'},
  {name:'Sergey',date:'17 August',text:'A lovely, clean house. Everything had been prepared for our arrival. The only thing we would have liked is more coat hooks in the changing room.'},
- {name:'Ruslan',date:'3 August',text:'STRENGTH has the most incredible atmosphere: dark stone, water and steam. We booked six hours in the evening and it was perfect for a birthday.'}
+ {name:'Ruslan',date:'3 August',text:'EMERALD has the most incredible atmosphere: dark stone, water and steam. We booked six hours in the evening and it was perfect for a birthday.'}
 ];
 const REVIEWS=[
- {name:'Айгерим',date:'2 сентября',stars:5,house:0,useful:12,visit:'Была в доме ДЫХАНИЕ · 4 часа · август',photos:['img/h1_int.png','img/h1_acc.png'],reply:{date:'3 сентября',text:'Айгерим, спасибо! Стол к приезду - наша любимая часть. Ждём вас снова.'},text:'Приехали вечером после работы, к нашему приезду уже накрыли стол. Парная прогрета, чан горячий. Никто не мешал - своя терраса, свой двор. Отдельное спасибо администратору: подсказала, как лучше распределить время между парной и чаном, и заранее уточнила, нужен ли нам веник.'},
- {name:'Дмитрий',date:'29 августа',stars:5,house:1,useful:7,src:'2gis',srcLink:SHIPA_2GIS,text:'Брали СИЛУ на компанию из десяти. Парение с контрастом в чане после - то что нужно.'},
+ {name:'Айгерим',date:'2 сентября',stars:5,house:0,useful:12,visit:'Была в доме САПФИР · 4 часа · август',photos:['img/h1_int.png','img/h1_acc.png'],reply:{date:'3 сентября',text:'Айгерим, спасибо! Стол к приезду - наша любимая часть. Ждём вас снова.'},text:'Приехали вечером после работы, к нашему приезду уже накрыли стол. Парная прогрета, чан горячий. Никто не мешал - своя терраса, свой двор. Отдельное спасибо администратору: подсказала, как лучше распределить время между парной и чаном, и заранее уточнила, нужен ли нам веник.'},
+ {name:'Дмитрий',date:'29 августа',stars:5,house:1,useful:7,src:'2gis',srcLink:SHIPA_2GIS,text:'Брали ИЗУМРУД на компанию из десяти. Парение с контрастом в чане после - то что нужно.'},
  {name:'Мадина и Тимур',date:'24 августа',stars:5,house:2,text:'Ездили вдвоём. Тихо, тёплый свет, ничего лишнего. Взяли мягкое парение - вернёмся ещё.'},
  {name:'Сергей',date:'17 августа',stars:4,house:4,text:'Хороший дом, чистый, к нашему приезду всё подготовили. Единственное - хотелось бы больше вешалок в раздевалке.'},
- {name:'Руслан',date:'3 августа',stars:5,house:1,useful:4,photos:['img/h2_int.png'],text:'СИЛА - самый атмосферный дом. Тёмный камень, вода, пар. Взяли на шесть часов вечером - идеально на день рождения.'},
+ {name:'Руслан',date:'3 августа',stars:5,house:1,useful:4,photos:['img/h2_int.png'],text:'ИЗУМРУД - самый атмосферный дом. Тёмный камень, вода, пар. Взяли на шесть часов вечером - идеально на день рождения.'},
 ];
 
 const FAQ=[
  {q:'За сколько нужно бронировать?',a:'На будни - обычно за день. На вечер пятницы и субботы - за 3-5 дней. Свободные слоты видны на сайте сразу.'},
  {q:'Что взять с собой?',a:'Ничего обязательного: полотенца, простыни, тапочки и чай - в доме. Веники, шапки и рукавицы можно добавить к брони.'},
  {q:'Во сколько можно приехать?',a:HOURS.faq},
- {q:'Есть ли предоплата?',a:'Да, вносится на сайте при бронировании: 20 000 ₸ для Standard и 40 000 ₸ для VIP. Бронь подтверждается предоплатой; без неё держится 6 часов, бронь на сегодня - 1 час.'},
+ {q:'Есть ли предоплата?',a:'Да, вносится на сайте при бронировании: 40 000 ₸ для VIP-дома. Бронь подтверждается предоплатой; без неё держится 6 часов, бронь на сегодня - 1 час.'},
  {q:'Можно ли отменить или перенести?',a:'Больше 3 дней до визита - отменим и вернём предоплату. Меньше 3 дней - отмены с возвратом нет, возможен перенос. При неявке предоплата не возвращается.'},
  {q:'Что если мы опоздали?',a:'Дом ждёт вас всё забронированное время. Начало и окончание не сдвигаются: время опоздания не продлевается и не переносится. Если следующий слот свободен, продление возможно - уточните у администратора.'},
  {q:'Можно ли продлить на месте?',a:'Да, если следующий слот свободен. Стоимость считается по тарифу того времени, на которое продлеваете. Напишите администратору в WhatsApp.'},
@@ -3409,13 +3389,13 @@ const PILLARS=[{n:'01',kind:'СМЫСЛ',name:'Восстановление',des
 // Native RU/KZ page content. Keep both languages in sync when editing copy.
 const PAGE_COPY = {
  EN: {
-  catalogIntroText:'Three VIP houses are currently open. The other categories will open later. Follow us for updates.',
+  catalogIntroText:'Explore our three private VIP houses.',
   homeReviewsIntroText:'Real experiences shared by guests who have visited SHIPÁ',
   reviewKickerPre:'Guest reviews: ',reviewKickerPost:'',reviewPageTitle:'REVIEWS',
   reviewPageSubtitle:'What our guests say about their time at SHIPÁ.',
   reviewCountLabel:'128 reviews · 2GIS',leaveReviewLabel:'Leave a review on 2GIS',
   aboutKicker:'About us',aboutPageTitle:'THE BEAUTY OF SIMPLICITY',
-  aboutIntroSuffix:' is a retreat where natural materials and bathing traditions help you reconnect with yourself. Eight houses, one standard: privacy, cleanliness, warm lighting and thoughtful service arranged in advance.',
+  aboutIntroSuffix:' is a retreat where natural materials and bathing traditions help you reconnect with yourself. Three VIP houses share the same approach: privacy, cleanliness, warm lighting and thoughtful service arranged in advance.',
   faqTitle:'FREQUENTLY ASKED QUESTIONS',faqHint:'Still have questions? Message us and we will reply within 15 minutes.',faqAskLabel:'Ask on WhatsApp',
   contactKicker:'Contact',contactPageTitle:'FIND US',contactCityLead:'Kungey neighbourhood, Karaganda.',contactResponse:'We reply on WhatsApp within 15 minutes.',
   contactMapGis:'Open in 2GIS',
@@ -3425,13 +3405,13 @@ const PAGE_COPY = {
   contactRouteLabel:'Getting here',contactDirections:'Kungey neighbourhood, Kazybek Bi district. Look for the SHIPÁ sign near the turn.'
  },
  RU: {
-  catalogIntroText:'Сейчас открыты только три VIP-дома. Остальные категории откроем позже - следите за обновлениями.',
+  catalogIntroText:'В каталоге три приватных VIP-дома.',
   homeReviewsIntroText:'Настоящие впечатления тех, кто уже побывал в SHIPÁ',
   reviewKickerPre:'Гости о ',reviewKickerPost:'',reviewPageTitle:'ОТЗЫВЫ',
   reviewPageSubtitle:'Что говорят те, кто уже провёл вечер в наших домах.',
   reviewCountLabel:'128 отзывов · 2ГИС',leaveReviewLabel:'Оставить отзыв в 2ГИС',
   aboutKicker:'О нас',aboutPageTitle:'ТЕПЛО БЕЗ ЛИШНЕГО',
-  aboutIntroSuffix:' - пространство, где природные материалы и банная традиция возвращают внимание к себе. Восемь домов, один стандарт: приватность, чистота, тёплый свет и заранее согласованный сервис.',
+  aboutIntroSuffix:' - пространство, где природные материалы и банная традиция возвращают внимание к себе. Во всех трёх VIP-домах: приватность, чистота, тёплый свет и заранее согласованный сервис.',
   faqTitle:'ЧАСТЫЕ ВОПРОСЫ',faqHint:'Не нашли ответ - напишите, ответим за 15 минут.',faqAskLabel:'Спросить в WhatsApp',
   contactKicker:'Контакты',contactPageTitle:'КАК НАС НАЙТИ',contactCityLead:'Караганда, микрорайон Кунгей.',contactResponse:'Отвечаем в WhatsApp за 15 минут.',
   contactMapGis:'Открыть в 2ГИС',
@@ -3441,13 +3421,13 @@ const PAGE_COPY = {
   contactRouteLabel:'Дорога',contactDirections:'Микрорайон Кунгей, район Казыбек Би. Указатель SHIPÁ у поворота.'
  },
  KZ: {
-  catalogIntroText:'Қазір тек үш VIP үйі ашық. Қалған санаттарды жақын арада ашамыз - жаңартуларды күтіңіз.',
+  catalogIntroText:'Каталогта үш жеке VIP үйі бар.',
   homeReviewsIntroText:'SHIPÁ-ға келген қонақтардың шынайы әсерлері',
   reviewKickerPre:'',reviewKickerPost:' қонақтарының пікірлері',reviewPageTitle:'ПІКІРЛЕР',
   reviewPageSubtitle:'Біздің үйлерде демалып қайтқан қонақтар не дейді?',
   reviewCountLabel:'128 пікір · 2ГИС',leaveReviewLabel:'2ГИС-те пікір қалдыру',
   aboutKicker:'Біз туралы',aboutPageTitle:'АРТЫҚ ЕШТЕҢЕСІ ЖОҚ ЖЫЛУ',
-  aboutIntroSuffix:' - табиғи материалдар мен монша дәстүрі өзіңізге көңіл бөлуге мүмкіндік беретін мекен. Сегіз үйге ортақ бір қағида: оңашалық, тазалық, жылы жарық және алдын ала келісілген қызмет.',
+  aboutIntroSuffix:' - табиғи материалдар мен монша дәстүрі өзіңізге көңіл бөлуге мүмкіндік беретін мекен. Үш VIP үйіне ортақ қағида: оңашалық, тазалық, жылы жарық және алдын ала келісілген қызмет.',
   faqTitle:'ЖИІ ҚОЙЫЛАТЫН СҰРАҚТАР',faqHint:'Жауап таппадыңыз ба? Бізге жазыңыз, 15 минут ішінде жауап береміз.',faqAskLabel:'WhatsApp арқылы сұрау',
   contactKicker:'Байланыс',contactPageTitle:'БІЗДІ ҚАЛАЙ ТАБУҒА БОЛАДЫ',
   contactCityLead:'Қарағанды қаласы, Күнгей шағынауданы.',contactResponse:'WhatsApp арқылы 15 минут ішінде жауап береміз.',
@@ -3461,7 +3441,7 @@ const PAGE_COPY = {
 // SHIPA HOUSE DETAIL RU/KZ - native state data; no DOM translation dependency.
 const HOUSE_DETAILS_KZ = [
   {
-    "name": "ТЫНЫС",
+    "name": "САПФИР",
     "slogan": "Терең тыныстаңыз",
     "mat": "Ашық түсті емен, зығыр мата және күңгірт тас",
     "art": "тұман басқан қылқанжапырақты орман",
@@ -3469,7 +3449,7 @@ const HOUSE_DETAILS_KZ = [
     "ritual": "Бұл үйде булау сергітеді әрі жеңіл өтеді. Соңынан шөп шайы ұсынылады."
   },
   {
-    "name": "КҮШ",
+    "name": "ЗҮМІРЕТ",
     "slogan": "Күш-қуатыңызды қалпына келтіріңіз",
     "mat": "Қою түсті емен, тақтатас және қара металл",
     "art": "жартасты тау",
@@ -3477,7 +3457,7 @@ const HOUSE_DETAILS_KZ = [
     "ritual": "Қылқанжапырақты сыпыртқымен булау және чанға түсіп салқындау."
   },
   {
-    "name": "ТЕПЕ-ТЕҢДІК",
+    "name": "РУБИН",
     "slogan": "Ішкі тепе-теңдігіңізді табыңыз",
     "mat": "Травертин, жаңғақ ағашы, зығыр мата және қола",
     "art": "шеңбер",
@@ -3526,16 +3506,16 @@ const HOUSE_DETAILS_KZ = [
   }
 ];
 const HOUSE_DETAILS_EN=[
- {name:'BREATH',slogan:'Breathe deeply',mat:'Light oak, linen and matte stone',art:'misty coniferous forest',aroma:'eucalyptus and mint',ritual:'A light, refreshing steam ritual followed by herbal tea.'},
- {name:'STRENGTH',slogan:'Restore your energy',mat:'Dark oak, slate and black metal',art:'rocky mountains',aroma:'cedar and juniper',ritual:'Conifer bath whisks followed by a refreshing dip in the hot tub.'},
- {name:'BALANCE',slogan:'Find your balance',mat:'Travertine, walnut, linen and bronze',art:'a circle',aroma:'lavender and sandalwood',ritual:'A slow, gentle steam ritual for deep relaxation.'},
+ {name:'SAPPHIRE',slogan:'Breathe deeply',mat:'Light oak, linen and matte stone',art:'misty coniferous forest',aroma:'eucalyptus and mint',ritual:'A light, refreshing steam ritual followed by herbal tea.'},
+ {name:'EMERALD',slogan:'Restore your energy',mat:'Dark oak, slate and black metal',art:'rocky mountains',aroma:'cedar and juniper',ritual:'Conifer bath whisks followed by a refreshing dip in the hot tub.'},
+ {name:'RUBY',slogan:'Find your balance',mat:'Travertine, walnut, linen and bronze',art:'a circle',aroma:'lavender and sandalwood',ritual:'A slow, gentle steam ritual for deep relaxation.'},
  {name:'ENERGY',slogan:'Recharge your batteries',mat:'Warm oak, graphite and amber glass',art:'a mountain sunset',aroma:'citrus and conifers',ritual:'An invigorating steam ritual and a refreshing cold-water contrast.'},
  {name:'FREEDOM',slogan:'Leave the city behind',mat:'Light wood, linen and ceramics',art:'the Saryarka steppe',aroma:'steppe herbs and juniper',ritual:'Herbal steam followed by tea on your private terrace.'},
  {name:'LIGHTNESS',slogan:'Be here and now',mat:'Ash wood, cream fabrics and pale stone',art:'clouds',aroma:'white tea and bergamot',ritual:'A delicate, gentle steam ritual.'},
  {name:'ELEMENT',slogan:'Feel the elements',mat:'Slate, thermowood and dark ceramics',art:'water and rocks',aroma:'conifer wood',ritual:'A steam ritual alternating heat and cool water.'},
  {name:'IMPULSE',slogan:'Switch off and relax',mat:'Graphite, dark wood and smoky glass',art:'a wave',aroma:'grapefruit and ginger',ritual:'An energising steam ritual followed by refreshing tea.'}
 ];
-const KZ_PAGE_HOUSES = ['ТЫНЫС','КҮШ','ТЕПЕ-ТЕҢДІК','ҚУАТ','ЕРКІНДІК','ЖЕҢІЛДІК','ТАБИҒАТ КҮШІ','СЕРПІН'];
+const KZ_PAGE_HOUSES = ['САПФИР','ЗҮМІРЕТ','РУБИН','ҚУАТ','ЕРКІНДІК','ЖЕҢІЛДІК','ТАБИҒАТ КҮШІ','СЕРПІН'];
 const PILLARS_EN=[
  {n:'01',kind:'MEANING',name:'Restoration',desc:'Steam, water and silence help you unwind from the pace of the city.'},
  {n:'02',kind:'APPROACH',name:'Private relaxation',desc:'Premium relaxation without unnecessary extravagance.'},
@@ -3557,17 +3537,17 @@ const FAQ_KZ = [
   `Мысалы, ${hh(19)}-де келсеңіз, ${hh(CFG.close)}-ге дейін ${CFG.close-19} сағат демала аласыз. ${hh(CFG.lastStart)}-де келсеңіз, кемінде ${hh(CFG.lastStart+CFG.minH)}-ге дейін, ең көбі ${hh(CFG.close)}-ге дейін бола аласыз.`,
   `VIP үйлерді тәулікке алуға болады: келу - ${hh(CFG.daily.in)}, шығу - келесі күні ${hh(CFG.daily.out)}. Бұл қызметтің бағасы бөлек есептеледі.`
  ]},
- {q:'Алдын ала төлем қажет пе?',a:'Иә. Брондау кезінде сайтта алдын ала төлем жасалады: Standard үшін 20 000 ₸, VIP үшін 40 000 ₸. Брондау алдын ала төлеммен расталады. Төлемсіз брондау 6 сағат, ал сол күнгі брондау 1 сағат сақталады.'},
+ {q:'Алдын ала төлем қажет пе?',a:'Иә. Брондау кезінде сайтта алдын ала төлем жасалады: VIP үйі үшін 40 000 ₸. Брондау алдын ала төлеммен расталады. Төлемсіз брондау 6 сағат, ал сол күнгі брондау 1 сағат сақталады.'},
  {q:'Брондаудан бас тартуға немесе күнін ауыстыруға бола ма?',a:'Келуге 3 күннен көп уақыт қалғанда бас тартсаңыз, алдын ала төлем қайтарылады. 3 күннен аз қалса, ақшаны қайтару қарастырылмайды, бірақ күнін ауыстыруға болады. Келмеген жағдайда алдын ала төлем қайтарылмайды.'},
  {q:'Кешігіп қалсақ не болады?',a:'Үй брондалған уақыт бойы сізге сақталады. Кешіккен жағдайда басталу және аяқталу уақыты өзгермейді. Келесі уақыт бос болса, әкімшімен келісіп ұзартуға болады.'},
  {q:'Демалыс уақытын сол жерде ұзартуға бола ма?',a:'Иә, келесі уақыт бос болса, ұзартуға болады. Қосымша уақыт сол кезеңге арналған тарифпен есептеледі. WhatsApp арқылы әкімшіден нақтылаңыз.'}
 ];
 const REVIEWS_KZ = [
- {date:'2 қыркүйек',visit:'ТЫНЫС үйінде болдым · 4 сағат · тамыз',reply:{date:'3 қыркүйек',text:'Айгерім, рақмет! Қонақтарға алдын ала дастарқан дайындағанды жақсы көреміз. Тағы да күтеміз!'},text:'Жұмыстан кейін кешке келдік. Біз келгенше дастарқан әзірленіп, бу бөлмесі жылытылып, чан ыстық болып тұрды. Ешкім кедергі келтірмеді: өз террасамыз, өз ауламыз болды. Әкімшіге ерекше рақмет: бу бөлмесі мен чан арасындағы уақытты дұрыс жоспарлауға көмектесті, монша сыпыртқысы қажет пе екенін алдын ала сұрады.'},
- {date:'29 тамыз',text:'КҮШ үйін он адамға брондадық. Бу бөлмесінен кейінгі чанға түсу керемет әсер қалдырды.'},
+ {date:'2 қыркүйек',visit:'САПФИР үйінде болдым · 4 сағат · тамыз',reply:{date:'3 қыркүйек',text:'Айгерім, рақмет! Қонақтарға алдын ала дастарқан дайындағанды жақсы көреміз. Тағы да күтеміз!'},text:'Жұмыстан кейін кешке келдік. Біз келгенше дастарқан әзірленіп, бу бөлмесі жылытылып, чан ыстық болып тұрды. Ешкім кедергі келтірмеді: өз террасамыз, өз ауламыз болды. Әкімшіге ерекше рақмет: бу бөлмесі мен чан арасындағы уақытты дұрыс жоспарлауға көмектесті, монша сыпыртқысы қажет пе екенін алдын ала сұрады.'},
+ {date:'29 тамыз',text:'ЗҮМІРЕТ үйін он адамға брондадық. Бу бөлмесінен кейінгі чанға түсу керемет әсер қалдырды.'},
  {date:'24 тамыз',text:'Екеуміз бардық. Тыныштық, жылы жарық, артық ештеңе жоқ. Жұмсақ булау бағдарламасын таңдадық. Тағы келеміз.'},
  {date:'17 тамыз',text:'Үй таза, келуімізге бәрі дайын болды. Тек киім ауыстыратын бөлмеде ілгіш көбірек болса екен.'},
- {date:'3 тамыз',text:'КҮШ - ерекше атмосферасы бар үй. Қара тас, су, бу. Кешке алты сағатқа алдық, туған күнге таптырмас орын.'}
+ {date:'3 тамыз',text:'ЗҮМІРЕТ - ерекше атмосферасы бар үй. Қара тас, су, бу. Кешке алты сағатқа алдық, туған күнге таптырмас орын.'}
 ];
 const SVC_FAQ_KZ = [
  {q:'Алғаш рет моншаға келсем, булауға бола ма?',a:'Иә. Классикалық немесе жұмсақ булаудан бастаңыз. Шебер температура мен қарқынды өзіңізді қалай сезінетініңізге қарай таңдайды.'},
@@ -3584,7 +3564,7 @@ const FAQ_EN=[
   `You can arrive between ${hh(first)} and ${hh(last)}. The minimum booking is ${CFG.minH} hours, so the latest check-in is at ${hh(last)}. You can stay until ${hh(end)}.`,
   `For example, if you arrive at 19:00, you can stay until ${hh(end)}. If you arrive at ${hh(last)}, the earliest check-out is at ${hh(minEnd)}.`,
   `VIP houses are also available for a full-day stay: check-in at ${hh(CFG.daily.in)} and check-out at ${hh(CFG.daily.out)} the following day. This has a separate rate.`] ;}},
- {q:'Is a deposit required?',a:'Yes. You pay a deposit on the website when booking: 20,000 ₸ for a Standard house or 40,000 ₸ for a VIP house. The booking is confirmed once the deposit is paid. Without a deposit, we hold the booking for 6 hours, or 1 hour for same-day bookings.'},
+ {q:'Is a deposit required?',a:'Yes. You pay a deposit on the website when booking: 40,000 ₸ for a VIP house. The booking is confirmed once the deposit is paid. Without a deposit, we hold the booking for 6 hours, or 1 hour for same-day bookings.'},
  {q:'Can I cancel or reschedule?',a:'If you cancel more than 3 days before your visit, we will refund the deposit. Within 3 days, the deposit is non-refundable, but you may be able to reschedule. No-shows are non-refundable.'},
  {q:'What if we arrive late?',a:'Your house is reserved for the full booked period. Arrival and departure times do not move if you are late. You may be able to extend your stay if the next time slot is free. Please confirm with the administrator.'},
  {q:'Can we extend our visit?',a:'Yes, if the next time slot is available. The extension is charged at the rate applicable to that time. Please message the administrator on WhatsApp.'}
@@ -3597,7 +3577,7 @@ const SVC_FAQ_EN=[
 ];
 const FULL_DAYS=[3,9];
 // Слайды первого экрана - из админки: картинка, заголовок (две строки), подпись. Пустое поле - берётся HERO_TEXT.
-const HERO_TEXT={kicker:'Пространство для тела и души · Караганда',l1:'ВЫБЕРИ СВОЁ',l2:'СОСТОЯНИЕ',sub:'Восемь домов с парными и чанами. Свой дом, своя терраса, никого рядом.'};
+const HERO_TEXT={kicker:'Пространство для тела и души · Караганда',l1:'ВЫБЕРИ СВОЁ',l2:'СОСТОЯНИЕ',sub:'Три VIP-дома с парными и чанами. Свой дом, своя терраса, никого рядом.'};
 const HERO_SLIDES=[{video:true,img:'img/h1_int.png'},{img:'img/h2_int.png'},{img:'img/h3_acc.png'},{img:'img/h5_int.png'}];
 // Тонировка стекла шапки над каждым кадром: минимум, при котором кремовый текст даёт ≥4.5:1 на самом светлом участке под панелью
 const ATM_VIDEO='';
@@ -3661,7 +3641,7 @@ function groupDateRibbon(days,startOffset,dateAt,lang){
 }
 
 const ADDR='г. Караганда, ул. Жакана Смакова 242';
-const RULES=[{t:'Предоплата',d:'Бронь подтверждается предоплатой: 20 000 ₸ для Standard, 40 000 ₸ для VIP. Вносится на сайте при бронировании. Без предоплаты бронь держится 6 часов, бронь на сегодня - 1 час, затем снимается.'},{t:'Отмена и перенос',d:'Больше 3 дней до начала - отмена с полным возвратом предоплаты. Меньше 3 дней - отмены с возвратом нет, возможен перенос брони. При неявке или поздней отмене предоплата не возвращается.'},{t:'Режим работы',d:'Ежедневно с 10:00 до 02:00. Начать бронь можно с 10:00 до 21:00, по часам - до 02:00 и не больше 16 часов. VIP-дома можно снять на сутки: заезд 14:00, выезд 12:00.'},{t:'Опоздание',d:'Дом ждёт вас всё забронированное время. Начало и окончание не сдвигаются: время опоздания не продлевается и не переносится.'},{t:'Продление',d:'Возможно, если следующее время свободно. Стоимость считается по тарифу того времени, на которое продлеваете.'},{t:'Гости',d:'В цене - число гостей по категории дома, каждый следующий - разовая доплата за визит. Дети до 7 лет - бесплатно и не считаются.'}];
+const RULES=[{t:'Предоплата',d:'Бронь подтверждается предоплатой: 40 000 ₸ за VIP-дом. Вносится на сайте при бронировании. Без предоплаты бронь держится 6 часов, бронь на сегодня - 1 час, затем снимается.'},{t:'Отмена и перенос',d:'Больше 3 дней до начала - отмена с полным возвратом предоплаты. Меньше 3 дней - отмены с возвратом нет, возможен перенос брони. При неявке или поздней отмене предоплата не возвращается.'},{t:'Режим работы',d:'Ежедневно с 10:00 до 02:00. Начать бронь можно с 10:00 до 21:00, по часам - до 02:00 и не больше 16 часов. VIP-дома можно снять на сутки: заезд 14:00, выезд 12:00.'},{t:'Опоздание',d:'Дом ждёт вас всё забронированное время. Начало и окончание не сдвигаются: время опоздания не продлевается и не переносится.'},{t:'Продление',d:'Возможно, если следующее время свободно. Стоимость считается по тарифу того времени, на которое продлеваете.'},{t:'Гости',d:'В цене - число гостей по категории дома, каждый следующий - разовая доплата за визит. Дети до 7 лет - бесплатно и не считаются.'}];
 const EXTRA_SHORT={program:'парение',table:'стол к приезду',kit:'набор для парения'};
 const vib=p=>{try{navigator.vibrate&&navigator.vibrate(p);}catch(e){}};
 // Accept Kazakhstan numbers in +7, 8 or local ten-digit notation; never reinterpret +1/+44 as +7.
@@ -4341,7 +4321,7 @@ if(s.lang==='KZ'){
     kicker:'\u0422\u04d9\u043d \u043c\u0435\u043d \u0436\u0430\u043d\u0493\u0430 \u0430\u0440\u043d\u0430\u043b\u0493\u0430\u043d \u043a\u0435\u04a3\u0456\u0441\u0442\u0456\u043a \u00b7 \u049a\u0430\u0440\u0430\u0493\u0430\u043d\u0434\u044b',
     l1:'\u04e8\u0417 \u041a\u04ae\u0419\u0406\u04a2\u0414\u0406',
     l2:'\u0422\u0410\u04a2\u0414\u0410',
-    sub:'\u0411\u0443 \u0431\u04e9\u043b\u043c\u0435\u043b\u0435\u0440\u0456 \u043c\u0435\u043d \u044b\u0441\u0442\u044b\u049b \u0447\u0430\u043d\u0434\u0430\u0440\u044b \u0431\u0430\u0440 \u0441\u0435\u0433\u0456\u0437 \u04af\u0439. \u0416\u0435\u043a\u0435 \u04af\u0439, \u0436\u0435\u043a\u0435 \u0442\u0435\u0440\u0440\u0430\u0441\u0430 - \u0430\u0439\u043d\u0430\u043b\u0430\u0434\u0430 \u0431\u04e9\u0433\u0434\u0435 \u0435\u0448\u043a\u0456\u043c \u0436\u043e\u049b.'
+    sub:'\u0411\u0443 \u0431\u04e9\u043b\u043c\u0435\u043b\u0435\u0440\u0456 \u043c\u0435\u043d \u044b\u0441\u0442\u044b\u049b \u0447\u0430\u043d\u0434\u0430\u0440\u044b \u0431\u0430\u0440 үш VIP үйі. \u0416\u0435\u043a\u0435 \u04af\u0439, \u0436\u0435\u043a\u0435 \u0442\u0435\u0440\u0440\u0430\u0441\u0430 - \u0430\u0439\u043d\u0430\u043b\u0430\u0434\u0430 \u0431\u04e9\u0433\u0434\u0435 \u0435\u0448\u043a\u0456\u043c \u0436\u043e\u049b.'
   });
 }
 if(s.lang==='EN'){
@@ -4349,7 +4329,7 @@ if(s.lang==='EN'){
     kicker:'A PRIVATE RETREAT FOR BODY AND SOUL · KARAGANDA',
     l1:'FIND YOUR',
     l2:'STATE OF MIND',
-    sub:'Eight private bathhouses with steam rooms and outdoor hot tubs. Your own house, your own terrace, complete privacy.'
+    sub:'Three private VIP bathhouses with steam rooms and outdoor hot tubs. Your own house, your own terrace, complete privacy.'
   });
 }
 const SHIPA_BRAND_RU='SHIPÁ - это свой дом, натуральные материалы, тёплый свет и сервис, согласованный заранее.';
@@ -4443,7 +4423,6 @@ if(s.lang==='EN'){
     const progScroll=dir=>{const el=this.progRowRef.current;if(el)el.scrollBy({left:dir*(el.clientWidth*0.8),behavior:'smooth'});};
     const filters=[
       {id:'VIP',labelRu:'VIP',labelKz:'VIP',available:true},
-      {id:'Standard',labelRu:'Standard',labelKz:'Standard',available:false},
       {id:'до 12 гостей',labelRu:'до 12 гостей',labelKz:'12 қонаққа дейін',available:false},
       {id:'до 16 гостей',labelRu:'до 16 гостей',labelKz:'16 қонаққа дейін',available:false}
     ];
@@ -4622,12 +4601,12 @@ const LANGS=['RU','KZ','EN'];
     const okC=nameValid(s.form.name)&&phoneValid(s.form.phone);
     const guestsTxt=n=>s.lang==='EN'?`${n} ${n===1?'guest':'guests'}`:`${n} ${plural(n,'гость','гостя','гостей')}`;
     if(bk&&bk.pre){
-      const hSel=HOUSES.find(x=>x.id===bk.houseId);
+      const hSel=openView.find(x=>x.id===bk.houseId);
       const d=bk.date!=null?this.dateAt(bk.date):null;
       const dateText=d?(s.lang==='KZ'?`${['жексенбі','дүйсенбі','сейсенбі','сәрсенбі','бейсенбі','жұма','сенбі'][d.getDay()]} · ${d.getDate()} ${['қаңтар','ақпан','наурыз','сәуір','мамыр','маусым','шілде','тамыз','қыркүйек','қазан','қараша','желтоқсан'][d.getMonth()]} ${d.getFullYear()}`:`${WD_NOM[d.getDay()]}, ${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}`):'';
       const houseName=bk.houseId==='any'?'Любой дом':hSel?hSel.name:'';
       const canNext=bk.step===2?bk.date!=null:bk.step===3?okC:false;
-      const preHouses=[{id:'any',kicker:s.lang==='EN'?'WE WILL FIND IT':'ПОДБЕРЁМ',name:s.lang==='EN'?'ANY HOUSE':'ЛЮБОЙ ДОМ',sub:s.lang==='EN'?'Based on your group size and date':'По числу гостей и дате',bgStyle:'width:100%;height:100%;background:#0A2F4F url(brand/mark-cream.png) center/46% no-repeat;'},...OPEN_HOUSES.map(h=>({id:h.id,kicker:`${h.n} / ${h.tier}`,name:h.name,sub:`до ${h.guests} гостей · ${h.slogan.toLowerCase()}`,bgStyle:`width:100%;height:100%;background:#3B2F2A url(img/h${h.img}_int.png) center/cover no-repeat;`}))]
+      const preHouses=[{id:'any',kicker:s.lang==='EN'?'WE WILL FIND IT':'ПОДБЕРЁМ',name:s.lang==='EN'?'ANY HOUSE':'ЛЮБОЙ ДОМ',sub:s.lang==='EN'?'Based on your group size and date':'По числу гостей и дате',bgStyle:'width:100%;height:100%;background:#0A2F4F url(brand/mark-cream.png) center/46% no-repeat;'},...openView.map(h=>({id:h.id,kicker:`${h.n} / ${h.tier}`,name:h.name,sub:`до ${h.guests} гостей · ${h.slogan.toLowerCase()}`,bgStyle:`width:100%;height:100%;background:#3B2F2A url(img/h${h.img}_int.png) center/cover no-repeat;`}))]
         .map(x=>({...x,select:()=>this.setBk({houseId:x.id,step:2}),style:`display:flex;gap:14px;align-items:center;width:100%;text-align:left;padding:10px 14px 10px 10px;border-radius:18px;border:${bk.houseId===x.id?`2px solid ${BRICK}`:'1px solid rgba(10,47,79,.2)'};background:${CREAM};`}));
       B={...this.calendar(bk,true),stepSegs:[1,2,3].map(i=>({...this.segNav(bk,i,true),style:`display:block;width:100%;height:2px;background:${i<=Math.min(bk.step,3)?BRICK:'rgba(10,47,79,.15)'};`})),
         preStep1:bk.step===1,showCal:bk.step===2,showContacts:bk.step===3,preDone:bk.step===6,step2:false,step3:false,stepDone:false,showPay:false,payPanel:false,isVipHouse:false,hoursUI:true,dailyUI:false,todayNote:false,stripHintOn:false,progSheet:{intro:'',list:[]},
@@ -4638,32 +4617,17 @@ const LANGS=['RU','KZ','EN'];
         bookingCta:bk.step===2||bk.step===3,...this.cta(bk.step===3||canNext,bk.step===2?'Продолжить':'Записаться на открытие'),hasStart:false,noStart:true,tubOpt:false,tubIncl:false,startedDay:false,contNight:false,contNext:false,showSummary:false,hasTotal:false,
         bk:{...bk,houseName}};
     } else if(bk){
-      const hSel=HOUSES.find(x=>x.id===bk.houseId);
+      const hSel=openView.find(x=>x.id===bk.houseId);
       const d=this.dateAt(bk.date);
       const stepSegs=[1,2,3,4,5].map(i=>({...this.segNav(bk,i,false),style:`display:block;width:100%;height:2px;background:${i<=Math.min(bk.step,5)?BRICK:'rgba(10,47,79,.15)'};`}));
-      const cands=OPEN_HOUSES.map(h=>{const hi=HOUSES.indexOf(h);return {h,hi,full:!this.anyFree(hi,bk.date),fits:h.guests>=bk.guests};});
+      const cands=openView.map(h=>{const hi=HOUSES.findIndex(x=>x.id===h.id);return {h,hi,full:!this.anyFree(hi,bk.date),fits:h.guests>=bk.guests};});
       const free=cands.filter(c=>!c.full&&c.fits);
       const sorted=[...free,...cands.filter(c=>!c.full&&!c.fits),...cands.filter(c=>c.full)];
       const sortId=bk.sort||'fit';let ordered=sorted;
       const minRate=c=>this.hourPrice(c.h,bk.date,bk.date*24+CFG.open);
       if(sortId==='price')ordered=[...sorted].sort((a,b)=>((a.full||!a.fits)?1:0)-((b.full||!b.fits)?1:0)||minRate(a)-minRate(b));
       if(sortId==='vip')ordered=sorted.filter(c=>c.h.tier==='VIP');
-      const bookingStandardSoon=sortId==='std';
-      // Standard is visible as an upcoming category, but cannot be selected for booking.
-      // Filtering to an empty array without an empty state made the interface look broken.
-      if(bookingStandardSoon)ordered=[];
-      const sortChips=[['fit','Подходящие'],['price','Сначала дешевле'],['vip','VIP'],['std','Standard']].map(([id,label])=>({label:s.lang==='KZ'?({'fit':'Сәйкес келетіндер','price':'Алдымен арзандары','vip':'VIP','std':'Standard'}[id]):s.lang==='EN'?({'fit':'Best match','price':'Lowest price first','vip':'VIP','std':'Standard'}[id]):label,style:this.chip(sortId===id,'height:40px;font-size:13px;'),select:()=>this.setBk({sort:id})}));
-      const bookingSoonText=s.lang==='EN'?{kicker:'OPENING SOON',heading:'Standard houses are opening soon',description:'Booking is not available for this category yet. You can choose one of our three VIP houses and plan your visit.',vipLabel:'View VIP houses'}:s.lang==='KZ'?{
-        kicker:'ЖАҚЫНДА АШЫЛАДЫ',
-        heading:'Standard үйлері жақында ашылады',
-        description:'Бұл санат әзірге брондауға қолжетімсіз. Қазір үш VIP үйінің бірін таңдап, демалысыңызды жоспарлай аласыз.',
-        vipLabel:'VIP үйлерін көру'
-      }:{
-        kicker:'СКОРО ОТКРЫТИЕ',
-        heading:'Дома Standard скоро откроются',
-        description:'Эта категория пока недоступна для бронирования. Сейчас можно выбрать один из трёх VIP-домов и запланировать отдых.',
-        vipLabel:'Посмотреть VIP-дома'
-      };
+      const sortChips=[['fit','Подходящие'],['price','Сначала дешевле'],['vip','VIP']].map(([id,label])=>({label:s.lang==='KZ'?({'fit':'Сәйкес келетіндер','price':'Алдымен арзандары','vip':'VIP'}[id]):s.lang==='EN'?({'fit':'Best match','price':'Lowest price first','vip':'VIP'}[id]):label,style:this.chip(sortId===id,'height:40px;font-size:13px;'),select:()=>this.setBk({sort:id})}));
       const tf=bk.date*24;
       const step2Houses=ordered.map(c=>{const dis=!c.fits||c.full;const gx=c.fits&&bk.guests>c.h.guestsIncl;
         return {...c.h,bgStyle:`width:100%;height:100%;background:#3B2F2A url(img/h${c.h.img}_int.png) center/cover no-repeat;`,rating:RATING[c.hi],facts:s.lang==='EN'?`${c.h.catName}${c.h.tub?' · outdoor hot tub':''} · from ${c.h.min} hours`:`${c.h.catName}${c.h.tub?' · горячий чан':''} · от ${c.h.min} ч`,
@@ -4677,7 +4641,7 @@ const LANGS=['RU','KZ','EN'];
       const nearOrder=[];for(let k=1;k<=30;k++){nearOrder.push(bk.date+k);if(bk.date-k>=0)nearOrder.push(bk.date-k);}
       const nearestDates=[];for(const i of nearOrder){if(nearestDates.length>=2)break;if(OPEN_HOUSES.some(h=>h.guests>=bk.guests&&this.anyFree(HOUSES.indexOf(h),i))){const dd=this.dateAt(i);nearestDates.push({label:s.lang==='EN'?dd.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}):`${WD_NOM[dd.getDay()]}, ${dd.getDate()} ${MON[dd.getMonth()]}`,select:()=>this.setBk({date:i})});}}
       // шаг 3
-      const h0=hSel||OPEN_HOUSES[0];const hi0=HOUSES.indexOf(h0);const isVip=h0.tier==='VIP';
+      const h0=HOUSES.find(h=>h.id===bk.houseId)||OPEN_HOUSES[0];const hi0=HOUSES.indexOf(h0);const isVip=h0.tier==='VIP';
       const daily=isVip&&bk.mode==='daily';
       const D0=bk.date*24;
       const st=bk.start;const hasStart=st!=null;
@@ -4836,13 +4800,10 @@ const LANGS=['RU','KZ','EN'];
         panelBtnStyle:`flex:0 0 auto;height:52px;padding:0 22px;border-radius:999px;background:${BRICK};color:${CREAM};font-weight:600;font-size:15px;letter-spacing:.02em;display:flex;align-items:center;gap:8px;white-space:nowrap;`,
         editTime:()=>this.back(),
         showCal:bk.step===1,step2:bk.step===2,step3:bk.step===3,showContacts:bk.step===4,showPay:bk.step===5,stepDone:bk.step===6,preStep1:false,preDone:false,
-        calHouse:hSel?(s.lang==='EN'?'HOUSE ':'ДОМ ')+(s.lang==='EN'?HOUSE_DETAILS_EN[HOUSES.indexOf(hSel)]?.name||hSel.name:hSel.name):'',calTitle:s.lang==='EN'?'When would you like to visit?':'Когда планируете приехать?',calSub:s.lang==='EN'?'See available houses and hourly rates':'Покажем свободные дома и цену за час',calNote:s.lang==='EN'?'You can book up to a year ahead. Crossed-out dates are fully booked.':'Бронь открыта на год вперёд. Зачёркнутые дни заняты полностью.',
-        step2Title:s.lang==='EN'?(bookingStandardSoon?'Standard houses':`Available on ${d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})} · ${bk.guests} guests`):bookingStandardSoon?(s.lang==='KZ'?'Standard санатындағы үйлер':'Дома категории Standard'):`Свободно на ${WD_ACC[d.getDay()]}, ${d.getDate()} · ${guestsTxt(bk.guests)}`,
-        step2Sub:s.lang==='EN'?(bookingStandardSoon?'Booking for this category is not open yet':`${free.length} ${free.length===1?'house':'houses'} · tap a house to choose a time`):bookingStandardSoon?(s.lang==='KZ'?'Бұл санат әзірге брондауға ашылмаған':'Бронирование этой категории пока не открыто'):`${free.length} ${plural(free.length,'дом','дома','домов')} · нажмите на дом, чтобы выбрать время`,
+        calHouse:hSel?(s.lang==='EN'?'HOUSE ':'ДОМ ')+hSel.name:'',calTitle:s.lang==='EN'?'When would you like to visit?':'Когда планируете приехать?',calSub:s.lang==='EN'?'See available houses and hourly rates':'Покажем свободные дома и цену за час',calNote:s.lang==='EN'?'You can book up to a year ahead. Crossed-out dates are fully booked.':'Бронь открыта на год вперёд. Зачёркнутые дни заняты полностью.',
+        step2Title:s.lang==='EN'?`Available on ${d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})} · ${bk.guests} guests`:`Свободно на ${WD_ACC[d.getDay()]}, ${d.getDate()} · ${guestsTxt(bk.guests)}`,
+        step2Sub:s.lang==='EN'?`${free.length} ${free.length===1?'house':'houses'} · tap a house to choose a time`:`${free.length} ${plural(free.length,'дом','дома','домов')} · нажмите на дом, чтобы выбрать время`,
         loadingSlots:s.loadingSlots,noneFree,listFree,nearestDates,step2Houses,sortChips,
-        bookingStandardSoon,bookingShowVipResults:!bookingStandardSoon,
-        bookingSoonKicker:bookingSoonText.kicker,bookingSoonHeading:bookingSoonText.heading,bookingSoonDescription:bookingSoonText.description,
-        bookingSoonVipLabel:bookingSoonText.vipLabel,bookingSoonShowVip:()=>this.setBk({sort:'vip'}),
         scaleA:hh(CFG.open),scaleB:hh(18),scaleC:hh(CFG.close),
         editSearch:()=>this.openDateSheet(),openDateSheet:()=>this.openDateSheet(),s3DateText:this.dayWords(bk.date),stripRef:this.stripRef,stripArrows:wide,
         stripScroll:e=>{const el=e.currentTarget;if(el.scrollLeft+el.clientWidth>el.scrollWidth-160&&this._stripN<366&&this._stripReq!==this._stripN){this._stripReq=this._stripN;this.setState(x=>({stripMore:(x.stripMore||0)+1}));}},
