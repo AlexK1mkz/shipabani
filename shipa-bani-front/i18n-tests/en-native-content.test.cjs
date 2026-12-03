@@ -7,7 +7,7 @@ const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
 const english = fs.readFileSync(path.join(__dirname, '..', 'shipa-en-text.js'), 'utf8');
 
 test('English landing hero is a complete sentence, never a Russian-English fragment', () => {
-  assert.match(html, /Eight private bathhouses with steam rooms and outdoor hot tubs\. Your own house, your own terrace, complete privacy\./);
+  assert.match(html, /Three private VIP bathhouses with steam rooms and outdoor hot tubs\. Your own house, your own terrace, complete privacy\./);
   assert.match(html, /l1:'FIND YOUR',\s*l2:'STATE OF MIND'/);
 });
 test('English hero statistics have native English units and prefixes', () => {

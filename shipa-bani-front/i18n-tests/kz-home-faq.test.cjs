@@ -13,7 +13,7 @@ test('Home catalog heading has complete RU and KZ state-localized fragments', ()
 test('Fourth house has KZ name ҚУАТ, and Russian ЭНЕРГИЯ is preserved', () => {
   assert.match(source, /\"name\": \"ҚУАТ\"/);
   assert.match(source, /name:'ЭНЕРГИЯ'/);
-  assert.match(source, /'ТЕПЕ-ТЕҢДІК','ҚУАТ','ЕРКІНДІК'/);
+  assert.match(source, /'РУБИН','ҚУАТ','ЕРКІНДІК'/);
 });
 
 test('Home catalog price string is localized as one unit, without trailing / час', () => {

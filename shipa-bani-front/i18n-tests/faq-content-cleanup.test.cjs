@@ -24,5 +24,5 @@ test('No depth claim in customer reviews and both languages have equal review co
 test('Booking guest count and prepayment logic unchanged', () => {
   assert.match(src, /kids=bk\.kids\|\|0/);
   assert.match(src, /Дети до 7 лет не считаются и не влияют на цену/);
-  assert.match(src, /20 000 ₸ для Standard и 40 000 ₸ для VIP/);
+  assert.match(src, /40 000 ₸ для VIP-дома/);
 });
