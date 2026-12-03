@@ -10,27 +10,15 @@ test('Only three VIP houses are bookable; other houses are marked soon',()=>{
  assert.equal(rows.length,8,'eight house definitions');
  const available=rows.filter(r=>!r[0].includes('soon:true'));
  assert.equal(available.length,3,'only three houses currently bookable');
+ assert.deepEqual(available.map(r=>r[0].match(/name:'([^']+)'/)[1]),['САПФИР','ИЗУМРУД','РУБИН']);
  assert.deepEqual(available.map(r=>r[2]),['01','02','03']);
  assert.ok(available.every(r=>r[3].includes('Vip')),'only VIP among open houses');
 });
 
-test('Booking Standard tab renders a coming soon state rather than an empty list',()=>{
- assert.match(html,/const bookingStandardSoon=sortId==='std'/);
- assert.match(html,/if\(bookingStandardSoon\)ordered=\[\]/);
- assert.match(html,/<sc-if value="\{\{ bookingStandardSoon \}\}"/);
- assert.match(html,/<sc-if value="\{\{ bookingShowVipResults \}\}"/);
- assert.match(html,/bookingShowVipResults:!bookingStandardSoon/);
- assert.match(html,/bookingSoonShowVip:\(\)=>this\.setBk\(\{sort:'vip'\}\)/);
- assert.match(html,/bookingSoonHeading/);
- assert.match(html,/bookingSoonDescription/);
- assert.match(html,/bookingSoonVipLabel/);
-});
-
-test('Coming soon copy is present in RU and KZ with a working VIP back action',()=>{
- assert.match(html,/Standard үйлері жақында ашылады/);
- assert.match(html,/Дома Standard скоро откроются/);
- assert.match(html,/VIP үйлерін көру/);
- assert.match(html,/Посмотреть VIP-дома/);
- assert.match(html,/onClick="\{\{ bookingSoonShowVip \}\}"/);
- assert.match(html,/step2Sub:bookingStandardSoon\?/);
+test('Only VIP is shown as a house category in the catalogue and booking',()=>{
+ const catalogue=html.slice(html.indexOf('const filters=['),html.indexOf('const catalogComingSoon='));
+ const booking=html.match(/const sortChips=.*$/m)[0];
+ assert.match(catalogue,/id:'VIP'/);
+ assert.match(booking,/\['vip','VIP'\]/);
+ assert.doesNotMatch(catalogue+booking,/Standard|\['std'/);
 });
