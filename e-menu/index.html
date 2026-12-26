@@ -51,11 +51,91 @@ body{--menu-compact-height:52px;}
 @keyframes draw{to{stroke-dashoffset:0}}
 @keyframes popIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important;}}
+/* ——— Планшет от 600 px (две колонки от 768 px) и ПК от 1200 px. Телефон (и телефон на боку: высота меньше 500 px) эти правила не получает.
+   Те же условия продублированы в MQ_TAB и MQ_WIDE в скрипте: меняйте вместе. ——— */
+@media (min-width:600px) and (min-height:500px){
+  [data-screen-label="Меню"]{max-width:1100px!important;padding-left:16px;padding-right:16px;}
+  [data-compact-header]>div{max-width:1100px!important;padding:0 26px 0 32px!important;}
+  .m-header{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding-top:14px!important;}
+  .m-header>.menu-header-top,.m-header>.menu-header-main{display:contents;}
+  .m-header>.menu-header-main>span{display:none;}
+  .m-header>.menu-header-top>.menu-back{order:1;}
+  .m-header>.menu-header-main>a{order:2;margin-right:auto;margin-left:8px;}
+  .m-header>button{order:6;margin-top:0!important;}
+  .m-header>.menu-header-top>div{order:4;}
+  .m-header>.menu-header-main>div{order:5;}
+  [data-strip="banners"]>button{flex-basis:calc((100% - 12px)/2)!important;height:220px!important;}
+  .m-tiles{gap:14px!important;}
+  .m-tiles>button>div:first-child{aspect-ratio:16/10!important;}
+  .m-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:24px 16px!important;}
+  .m-grid>div>div:first-child{aspect-ratio:4/3!important;}
+  .m-pick{max-width:760px!important;}
+  .m-footer{flex-direction:row!important;flex-wrap:wrap;align-items:center;gap:12px 28px!important;}
+  .m-footer>div:last-child{margin-top:0!important;margin-left:auto;}
+  /* заказ выезжает справа */
+  [data-cart]{left:auto!important;width:min(460px,100%);box-shadow:var(--shadow-2);}
+  /* шторки становятся окнами по центру */
+  [data-sheet]{justify-content:center!important;padding:24px;}
+  [data-sheet]>[data-panel]{max-width:520px!important;max-height:min(760px,calc(100vh - 48px))!important;max-height:min(760px,calc(100dvh - 48px))!important;border-radius:24px!important;}
+  [data-sheet]>[data-panel="orders"]{height:min(760px,calc(100dvh - 48px))!important;}
+  [data-sheet]>[data-panel="house"]{max-width:680px!important;}
+  [data-sheet]>[data-panel="item"]{height:auto!important;}
+  .m-grabber{display:none!important;}
+}
+@media (min-width:768px) and (min-height:500px){
+  .m-header{flex-wrap:nowrap;}
+  .m-header>button{order:3;width:auto!important;max-width:260px;height:44px!important;border-radius:999px!important;}
+  .m-list,.m-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;}
+  .m-results>.m-noresults{grid-column:1/-1;}
+  [data-sheet]>[data-panel="item"]{max-width:880px!important;height:auto!important;min-height:min(520px,calc(100vh - 48px));}
+  .m-item-scroll{padding:28px 24px 20px calc(44% + 24px)!important;}
+  .m-item-photo{position:absolute!important;left:0;top:0;bottom:0;width:44%!important;margin:0!important;aspect-ratio:auto!important;overflow:visible!important;z-index:2;}
+  .m-item-photo>button{top:10px!important;right:calc(-127.27% + 10px)!important;}
+  .m-item-photo>button>span{background:var(--surface)!important;}
+  .m-item-badges{margin-top:0!important;padding-right:44px;}
+  .m-item-badges+h3{margin-top:12px!important;padding-right:0;}
+  .m-item-scroll>h3{padding-right:44px;}
+  .m-item-foot{margin-left:44%;padding-left:24px!important;padding-right:24px!important;}
+}
+@media (min-width:600px) and (min-height:500px) and (hover:hover) and (pointer:fine){
+  .m-swipe{display:none;}
+}
+@media (min-width:600px) and (max-width:767px) and (min-height:500px),(min-width:1200px) and (max-width:1359px) and (min-height:500px){
+  .m-banner-title{font-size:21px!important;}
+}
+@media (min-width:768px) and (max-width:899px) and (min-height:500px){
+  .m-header{gap:8px;}
+  .m-header>.menu-header-main>a{margin-left:0;}
+  .m-header>button>span:first-child{display:none!important;}
+}
+@media (min-width:1200px) and (min-height:500px){
+  html{scrollbar-gutter:stable;}
+  body{--menu-compact-height:72px;}
+  [data-screen-label="Меню"]{--menu-chips-height:0px;--side:184px;--cart:348px;max-width:1360px!important;padding:72px calc(24px + var(--cart) + 16px) 0 calc(24px + var(--side) + 16px);animation-name:fadeIn!important;}
+  [data-chips],[data-compact-header]{display:none!important;}
+  .m-pick{max-width:1040px!important;}
+  .m-pick-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px!important;}
+  [data-panel="house"] .m-house-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;}
+  .d-header{position:fixed;top:0;left:0;right:0;z-index:var(--z-header);background:#FFFFFF;border-bottom:1px solid var(--line);}
+  .d-header>div{max-width:1360px;height:72px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:16px;}
+  .d-search{flex:1;min-width:0;max-width:460px;margin:0 auto;}
+  .d-side{position:fixed;z-index:var(--z-chips);top:72px;bottom:0;left:max(24px,calc(50% - 656px));width:184px;overflow-y:auto;padding:24px 4px 24px 0;scrollbar-width:thin;}
+  .d-side button{display:block;width:100%;min-height:40px;padding:8px 14px;border-radius:12px;font-size:15px;font-weight:600;line-height:1.25;text-align:left;overflow-wrap:break-word;transition:background-color 150ms ease-out,color 150ms ease-out;}
+  .d-side button[aria-current="false"]:hover{background:var(--surface);}
+  .d-side button[aria-current="true"]{background:var(--ink);color:#FFFFFF;}
+  [data-cart="docked"]{top:88px!important;bottom:16px!important;right:max(24px,calc(50% - 656px))!important;width:348px;z-index:var(--z-chips)!important;border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--shadow-1);transition:none!important;}
+  [data-cart="docked"] .m-cart-back{display:none!important;}
+  [data-cart="docked"] .m-cart-head{margin-left:0!important;min-height:44px;margin-top:4px;}
+  [data-cart="docked"] .m-cart-hint{flex-wrap:wrap;gap:0 6px!important;text-align:center;}
+  [data-cart="docked"] .m-cart-hint>span+span{display:none;}
+  [data-cart="docked"] .m-cart-head h2{font-size:24px!important;min-width:0;}
+  .m-bar{max-width:1360px!important;padding-right:calc(24px + 348px + 24px)!important;}
+}
 </style>
 </helmet>
 
 <sc-if value="{{ isPick }}" hint-placeholder-val="{{ false }}">
-  <div lang="{{ htmlLang }}" data-screen-label="Выбор дома" style="max-width:480px;margin:0 auto;min-height:100dvh;padding:12px 16px calc(32px + env(safe-area-inset-bottom));opacity:{{ pickOpacity }};transition:opacity 250ms ease-out;">
+  <div lang="{{ htmlLang }}" data-screen-label="Выбор дома" class="m-pick" style="max-width:480px;margin:0 auto;min-height:100dvh;padding:12px 16px calc(32px + env(safe-area-inset-bottom));opacity:{{ pickOpacity }};transition:opacity 250ms ease-out;">
     <div class="menu-header-top">
       <a class="menu-back" href="{{ homeHref }}" aria-label="{{ backLabel }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg><span>{{ backLabel }}</span></a>
       <div role="group" aria-label="Тіл · Язык" style="justify-self:start;display:flex;align-items:center;height:36px;padding:2px;border-radius:999px;background:var(--surface);">
@@ -70,7 +150,7 @@ body{--menu-compact-height:52px;}
     </div>
     <h1 style="font-family:var(--font-head);font-weight:600;font-size:32px;line-height:1.05;letter-spacing:.04em;text-transform:uppercase;margin:28px 0 0;text-wrap:balance;">{{ t.pickHouse }}</h1>
     <p style="font-size:15px;line-height:1.45;color:var(--ink-2);margin:10px 0 0;text-wrap:pretty;">{{ t.pickHouseSub }}</p>
-    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px;">
+    <div class="m-pick-grid" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px;">
       <sc-for list="{{ pickCards }}" as="h" hint-placeholder-count="8">
         <button onClick="{{ h.pick }}" aria-disabled="{{ h.disabled }}" aria-label="{{ h.aria }}" style="position:relative;aspect-ratio:3/4;border-radius:24px;overflow:hidden;background:var(--cocoa);text-align:left;display:block;width:100%;opacity:{{ h.op }};filter:{{ h.filter }};cursor:{{ h.cursor }};box-shadow:{{ h.ring }};transform:{{ h.tf }};transition:transform 150ms var(--ease-spring),box-shadow 200ms ease-out;" style-active="transform:scale(.97);">
           <div style="position:absolute;inset:0;background-image:url({{ h.img }});background-size:cover;background-position:center;"></div>
@@ -92,9 +172,42 @@ body{--menu-compact-height:52px;}
 </sc-if>
 
 <sc-if value="{{ isMenu }}" hint-placeholder-val="{{ true }}">
+<sc-if value="{{ wide }}" hint-placeholder-val="{{ false }}">
+<header class="d-header" data-desk-header lang="{{ htmlLang }}"><div>
+      <a class="menu-back" href="{{ homeHref }}" aria-label="{{ backLabel }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg><span>{{ backLabel }}</span></a>
+      <a href="{{ homeHref }}" aria-label="{{ homeLabel }}" style="display:flex;align-items:center;justify-content:center;min-height:44px;justify-self:center;"><img src="assets/logo-h-navy.png" alt="SHIPÁ" style="height:28px;width:auto;display:block;"></a>
+  <div class="d-search" style="display:flex;align-items:center;gap:8px;">
+    <label style="flex:1;min-width:0;display:flex;align-items:center;gap:10px;height:44px;padding:0 4px 0 14px;border-radius:14px;background:{{ searchBg }};box-shadow:{{ searchSh }};transition:background-color 150ms ease-out,box-shadow 150ms ease-out;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(10,47,79,.62)" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+      <input type="search" value="{{ q }}" onChange="{{ onQ }}" onFocus="{{ onQFocus }}" onBlur="{{ onQBlur }}" placeholder="{{ t.searchPh }}" aria-label="{{ t.search }}" enterkeyhint="search" style="flex:1;min-width:0;height:100%;border:0;background:transparent;outline:none;font-size:16px;color:#0A2F4F;">
+      <sc-if value="{{ hasQ }}" hint-placeholder-val="{{ false }}"><button onClick="{{ clearQ }}" aria-label="{{ t.clear }}" style="width:40px;height:40px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0A2F4F" stroke-width="1.75" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></sc-if>
+    </label>
+    <sc-if value="{{ showCancel }}" hint-placeholder-val="{{ false }}"><button onMouseDown="{{ cancelQ }}" onClick="{{ cancelQ }}" style="height:44px;padding:0 4px;font-size:15px;font-weight:600;color:var(--brick);animation:fadeIn 150ms ease-out;">{{ t.cancel }}</button></sc-if>
+  </div>
+      <button onClick="{{ openHouse }}" aria-label="{{ pillAria }}" style="flex:0 1 auto;min-width:0;max-width:240px;height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;" style-hover="background:var(--surface);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto;"><path d="M3 11l9-7 9 7"></path><path d="M5 10v10h14V10"></path></svg><span style="min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ pillA }}{{ pillB }}</span></button>
+      <div role="group" aria-label="Тіл · Язык" style="justify-self:start;display:flex;align-items:center;height:36px;padding:2px;border-radius:999px;background:var(--surface);">
+        <sc-for list="{{ langs }}" as="l" hint-placeholder-count="3">
+          <button onClick="{{ l.select }}" aria-pressed="{{ l.pressed }}" style="width:34px;height:44px;margin:-4px 0;display:flex;align-items:center;justify-content:center;"><span style="width:34px;height:32px;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:.06em;display:flex;align-items:center;justify-content:center;background:{{ l.bg }};box-shadow:{{ l.sh }};color:{{ l.fg }};transition:background-color 150ms ease-out;">{{ l.code }}</span></button>
+        </sc-for>
+      </div>
+      <div style="justify-self:end;display:flex;gap:4px;">
+          <button onClick="{{ openOrders }}" aria-label="{{ t.myOrders }}" title="{{ t.myOrders }}" style="position:relative;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;" style-hover="background:var(--surface);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0A2F4F" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"></path><path d="M9 8h6M9 12h6"></path></svg><sc-if value="{{ hasOrders }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;top:9px;right:10px;width:8px;height:8px;border-radius:50%;background:var(--brick);box-shadow:0 0 0 2px #FFFFFF;"></span></sc-if></button>
+        <a href="{{ waHost }}" target="_blank" rel="noopener" aria-label="{{ t.callHost }}" title="{{ t.callHost }}" style="width:44px;height:44px;border-radius:50%;background:var(--ink);display:flex;align-items:center;justify-content:center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+      </div>
+</div></header>
+<nav class="d-side" aria-label="{{ t.sections }}" lang="{{ htmlLang }}">
+  <sc-for list="{{ sideNav }}" as="g" hint-placeholder-count="0">
+    <div style="margin-bottom:20px;">
+      <sc-if value="{{ g.hasTitle }}" hint-placeholder-val="{{ false }}"><div style="font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-2);padding:0 14px 8px;">{{ g.title }}</div></sc-if>
+      <sc-for list="{{ g.subs }}" as="c" hint-placeholder-count="0"><button onClick="{{ c.go }}" aria-current="{{ c.current }}">{{ c.name }}</button></sc-for>
+    </div>
+  </sc-for>
+</nav>
+</sc-if>
 <div lang="{{ htmlLang }}" data-screen-label="Меню" style="max-width:480px;margin:0 auto;min-height:100dvh;padding-bottom:{{ padBottom }};animation:riseIn 300ms var(--ease-out);">
 
-  <header style="padding:10px 16px 0;">
+  <sc-if value="{{ notWide }}" hint-placeholder-val="{{ true }}">
+  <header class="m-header" style="padding:10px 16px 0;">
     <div class="menu-header-top">
       <a class="menu-back" href="{{ homeHref }}" aria-label="{{ backLabel }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg><span>{{ backLabel }}</span></a>
       <div role="group" aria-label="Тіл · Язык" style="justify-self:start;display:flex;align-items:center;height:36px;padding:2px;border-radius:999px;background:var(--surface);">
@@ -117,6 +230,7 @@ body{--menu-compact-height:52px;}
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
     </button></sc-if>
   </header>
+  </sc-if>
 
   <sc-if value="{{ notQ }}" hint-placeholder-val="{{ true }}">
     <div data-strip="banners" data-drag="1" tabIndex="0" aria-label="Промо" onScroll="{{ onBannerScroll }}" onKeyDown="{{ bannerKey }}" onTouchStart="{{ pauseBanners }}" onPointerDown="{{ pauseBanners }}" style="display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;padding:14px 16px 4px;">
@@ -126,7 +240,7 @@ body{--menu-compact-height:52px;}
           <div style="position:absolute;inset:0;background-image:url({{ b.img }});background-size:cover;background-position:center;"></div>
           <div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(59,47,42,.92) 0%,rgba(59,47,42,.55) 50%,rgba(59,47,42,0) 88%);pointer-events:none;"></div>
           <div style="position:absolute;left:16px;right:16px;bottom:14px;color:#F9EFE3;pointer-events:none;">
-            <div style="font-family:var(--font-head);font-weight:600;font-size:26px;line-height:1.05;letter-spacing:.03em;text-transform:uppercase;text-wrap:balance;">{{ b.title }}</div>
+            <div class="m-banner-title" style="font-family:var(--font-head);font-weight:600;font-size:26px;line-height:1.05;letter-spacing:.03em;text-transform:uppercase;text-wrap:balance;">{{ b.title }}</div>
             <div style="font-size:13px;line-height:1.35;margin-top:4px;">{{ b.sub }}</div>
             <span style="display:inline-flex;align-items:center;height:36px;padding:0 16px;margin-top:10px;border-radius:999px;background:#FFFFFF;color:var(--ink);font-size:14px;font-weight:600;">{{ b.cta }}</span>
           </div>
@@ -146,6 +260,7 @@ body{--menu-compact-height:52px;}
     </div>
   </sc-if>
 
+  <sc-if value="{{ notWide }}" hint-placeholder-val="{{ true }}">
   <div style="padding:12px 16px 0;display:flex;align-items:center;gap:8px;">
     <label style="flex:1;min-width:0;display:flex;align-items:center;gap:10px;height:44px;padding:0 4px 0 14px;border-radius:14px;background:{{ searchBg }};box-shadow:{{ searchSh }};transition:background-color 150ms ease-out,box-shadow 150ms ease-out;">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(10,47,79,.62)" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
@@ -154,9 +269,10 @@ body{--menu-compact-height:52px;}
     </label>
     <sc-if value="{{ showCancel }}" hint-placeholder-val="{{ false }}"><button onMouseDown="{{ cancelQ }}" onClick="{{ cancelQ }}" style="height:44px;padding:0 4px;font-size:15px;font-weight:600;color:var(--brick);animation:fadeIn 150ms ease-out;">{{ t.cancel }}</button></sc-if>
   </div>
+  </sc-if>
 
   <sc-if value="{{ notQ }}" hint-placeholder-val="{{ true }}">
-    <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:16px 16px 0;">
+    <div class="m-tiles" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:16px 16px 0;">
       <sc-for list="{{ tiles }}" as="c" hint-placeholder-count="4">
         <button onClick="{{ c.go }}" aria-pressed="{{ c.pressed }}" style="min-width:0;display:flex;flex-direction:column;align-items:center;gap:8px;transition:transform 100ms ease-out;" style-active="transform:scale(.97);">
           <div style="position:relative;width:100%;aspect-ratio:1/1;border-radius:18px;overflow:hidden;background:var(--surface);box-shadow:{{ c.ring }};transition:box-shadow 200ms ease-out;">
@@ -241,7 +357,7 @@ body{--menu-compact-height:52px;}
           <sc-if value="{{ s.hasFlag }}" hint-placeholder-val="{{ false }}"><div style="display:inline-flex;align-items:center;gap:6px;margin-top:10px;height:32px;padding:0 12px;border-radius:999px;background:var(--surface);font-size:13px;font-weight:600;color:var(--ok);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>{{ s.flag }}</div></sc-if>
 
           <sc-if value="{{ isList }}" hint-placeholder-val="{{ true }}">
-            <div style="margin-top:12px;">
+            <div class="m-list" style="margin-top:12px;">
               <sc-for list="{{ s.items }}" as="it" hint-placeholder-count="3">
                 <div role="button" tabIndex="0" onClick="{{ it.open }}" onKeyDown="{{ it.key }}" aria-label="{{ it.name }}" style="display:flex;gap:14px;padding:16px 0;cursor:pointer;opacity:{{ it.op }};transition:transform 100ms ease-out;" style-active="transform:scale(.98);">
                   <div style="position:relative;flex:0 0 112px;width:112px;height:112px;border-radius:18px;overflow:hidden;background:var(--surface);">
@@ -278,7 +394,7 @@ body{--menu-compact-height:52px;}
           </sc-if>
 
           <sc-if value="{{ isGrid }}" hint-placeholder-val="{{ false }}">
-            <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px;margin-top:14px;">
+            <div class="m-grid" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px;margin-top:14px;">
               <sc-for list="{{ s.items }}" as="it" hint-placeholder-count="4">
                 <div role="button" tabIndex="0" onClick="{{ it.open }}" onKeyDown="{{ it.key }}" aria-label="{{ it.name }}" style="min-width:0;cursor:pointer;opacity:{{ it.op }};transition:transform 100ms ease-out;" style-active="transform:scale(.98);">
                   <div style="position:relative;aspect-ratio:1/1;border-radius:18px;background:var(--surface);">
@@ -301,6 +417,7 @@ body{--menu-compact-height:52px;}
                     </sc-if>
                   </div>
                   <div style="font-size:15px;font-weight:600;line-height:1.3;margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:break-word;">{{ it.name }}</div>
+                  <sc-if value="{{ it.gridPortion }}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;font-weight:600;line-height:1.35;margin-top:4px;">{{ it.portion }}</div></sc-if>
                   <div style="font-size:15px;font-weight:600;margin-top:4px;">{{ it.priceText }}</div>
                 </div>
               </sc-for>
@@ -312,7 +429,7 @@ body{--menu-compact-height:52px;}
   </sc-if>
 
   <sc-if value="{{ hasQ }}" hint-placeholder-val="{{ false }}">
-    <main style="padding:4px 16px 0;">
+    <main class="m-results" style="padding:4px 16px 0;">
       <sc-for list="{{ results }}" as="it" hint-placeholder-count="0">
         <div role="button" tabIndex="0" onClick="{{ it.open }}" onKeyDown="{{ it.key }}" aria-label="{{ it.name }}" style="display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);cursor:pointer;opacity:{{ it.op }};">
           <div style="position:relative;flex:0 0 72px;width:72px;height:72px;border-radius:14px;overflow:hidden;background:var(--surface);">
@@ -336,7 +453,7 @@ body{--menu-compact-height:52px;}
         </div>
       </sc-for>
       <sc-if value="{{ noResults }}" hint-placeholder-val="{{ false }}">
-        <div style="padding:48px 0 8px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;">
+        <div class="m-noresults" style="padding:48px 0 8px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;">
           <img src="assets/mark-navy.png" alt="" style="width:48px;height:auto;opacity:.3;">
           <div style="font-size:16px;font-weight:600;">{{ t.empty }}</div>
           <a href="{{ waHost }}" target="_blank" rel="noopener" style="height:48px;padding:0 22px;border-radius:999px;background:var(--surface);font-size:15px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:8px;">{{ t.askHost }}</a>
@@ -345,7 +462,7 @@ body{--menu-compact-height:52px;}
     </main>
   </sc-if>
 
-  <footer style="margin-top:48px;padding:28px 16px 24px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:14px;">
+  <footer class="m-footer" style="margin-top:48px;padding:28px 16px 24px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:14px;">
     <a href="{{ homeHref }}" aria-label="{{ homeLabel }}" style="display:flex;align-items:center;min-width:44px;min-height:44px;width:max-content;flex:0 0 auto;"><img src="assets/mark-navy.png" alt="SHIPÁ" style="width:40px;height:auto;display:block;"></a>
     <div style="font-size:14px;color:var(--ink-2);">{{ t.open24 }}</div>
     <a href="tel:+77018218883" style="font-size:18px;font-weight:600;text-decoration:none;">+7 (701) 821-88-83</a>
@@ -368,7 +485,7 @@ body{--menu-compact-height:52px;}
 </div>
 
 <div style="position:fixed;left:0;right:0;bottom:0;z-index:var(--z-bar);pointer-events:none;">
-  <div style="max-width:480px;margin:0 auto;padding:0 12px calc(12px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:stretch;gap:10px;">
+  <div class="m-bar" style="max-width:480px;margin:0 auto;padding:0 12px calc(12px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:stretch;gap:10px;">
     <sc-if value="{{ showUp }}" hint-placeholder-val="{{ false }}">
       <button onClick="{{ goTop }}" aria-label="{{ t.up }}" style="pointer-events:auto;align-self:flex-end;width:44px;height:44px;border-radius:50%;background:#FFFFFF;box-shadow:var(--shadow-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;animation:popIn 150ms ease-out;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0A2F4F" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></button>
     </sc-if>
@@ -384,14 +501,19 @@ body{--menu-compact-height:52px;}
 </sc-if>
 
 <sc-if value="{{ cartOpen }}" hint-placeholder-val="{{ false }}">
-  <div lang="{{ htmlLang }}" data-screen-label="Ваш заказ" role="dialog" aria-modal="true" aria-label="{{ t.yourOrder }}" style="position:fixed;inset:0;z-index:var(--z-cart);background:#FFFFFF;display:flex;flex-direction:column;transform:{{ cartTf }};transition:transform 300ms var(--ease-out);">
+  <sc-if value="{{ cartBackdrop }}" hint-placeholder-val="{{ false }}"><div onClick="{{ closeCart }}" style="position:fixed;inset:0;z-index:var(--z-cart);background:rgba(0,0,0,.45);opacity:{{ cartFade }};transition:opacity 200ms ease-out;"></div></sc-if>
+  <div lang="{{ htmlLang }}" data-screen-label="Ваш заказ" data-cart="{{ cartMode }}" role="{{ cartRole }}" aria-modal="{{ cartModal }}" aria-label="{{ t.yourOrder }}" style="position:fixed;inset:0;z-index:var(--z-cart);background:#FFFFFF;display:flex;flex-direction:column;transform:{{ cartTf }};transition:transform 300ms var(--ease-out);">
     <div style="flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;">
       <div style="max-width:480px;margin:0 auto;padding:8px 16px 24px;">
-        <div style="display:flex;align-items:center;gap:4px;margin-left:-10px;">
-          <button onClick="{{ closeCart }}" aria-label="{{ t.back }}" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0A2F4F" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg></button>
+        <div class="m-cart-head" style="display:flex;align-items:center;gap:4px;margin-left:-10px;">
+          <button class="m-cart-back" onClick="{{ closeCart }}" aria-label="{{ t.back }}" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0A2F4F" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg></button>
           <h2 style="flex:1;font-family:var(--font-head);font-weight:600;font-size:32px;letter-spacing:.04em;text-transform:uppercase;line-height:1.05;margin:0;">{{ t.yourOrder }}</h2>
-          <button onClick="{{ askClear }}" style="height:44px;padding:0 4px;font-size:15px;font-weight:500;color:var(--ink-2);">{{ t.clear }}</button>
+          <sc-if value="{{ cartFull }}" hint-placeholder-val="{{ true }}"><button onClick="{{ askClear }}" style="height:44px;padding:0 4px;font-size:15px;font-weight:500;color:var(--ink-2);">{{ t.clear }}</button></sc-if>
         </div>
+        <sc-if value="{{ cartEmpty }}" hint-placeholder-val="{{ false }}">
+          <div style="padding:72px 8px 24px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;"><img src="assets/mark-navy.png" alt="" style="width:40px;opacity:.3;"><div style="font-size:16px;font-weight:600;">{{ cartEmptyTitle }}</div><div style="font-size:14px;line-height:1.45;color:var(--ink-2);text-wrap:balance;">{{ cartEmptyText }}</div></div>
+        </sc-if>
+        <sc-if value="{{ cartFull }}" hint-placeholder-val="{{ true }}">
 
         <div style="font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-2);margin-top:28px;">{{ t.when }}</div>
         <div role="radiogroup" style="display:flex;padding:3px;background:var(--surface);border-radius:12px;margin-top:12px;">
@@ -422,7 +544,7 @@ body{--menu-compact-height:52px;}
             <div style="margin-top:4px;">
               <sc-for list="{{ g.rows }}" as="r" hint-placeholder-count="2">
                 <div style="position:relative;overflow:hidden;">
-                  <button onClick="{{ r.remove }}" tabIndex="-1" style="position:absolute;top:0;right:0;bottom:0;width:92px;background:#C0392B;color:#FFFFFF;font-size:14px;font-weight:600;">{{ t.remove }}</button>
+                  <button class="m-swipe" onClick="{{ r.remove }}" tabIndex="-1" style="position:absolute;top:0;right:0;bottom:0;width:92px;background:#C0392B;color:#FFFFFF;font-size:14px;font-weight:600;">{{ t.remove }}</button>
                   <div onTouchStart="{{ r.ts }}" onTouchEnd="{{ r.te }}" style="position:relative;display:flex;gap:12px;align-items:center;padding:12px 0;background:#FFFFFF;transform:translateX({{ r.tx }});transition:transform 200ms var(--ease-out);">
                     <div style="position:relative;flex:0 0 56px;width:56px;height:56px;border-radius:12px;overflow:hidden;background:var(--surface);">
                       <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;"><img src="assets/mark-navy.png" alt="" style="width:20px;opacity:.25;"></div>
@@ -499,8 +621,10 @@ body{--menu-compact-height:52px;}
           <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;"><span style="font-family:var(--font-head);font-weight:600;font-size:28px;letter-spacing:.04em;text-transform:uppercase;line-height:1;">{{ t.total }}</span><span style="font-size:22px;font-weight:600;white-space:nowrap;">{{ totalText }}</span></div>
           <sc-if value="{{ hasPriceNote }}" hint-placeholder-val="{{ false }}"><div aria-live="polite" style="margin-top:10px;font-size:13px;color:var(--ink-2);animation:fadeIn 150ms ease-out;">{{ t.pricesUpdated }}</div></sc-if>
         </div>
+        </sc-if>
       </div>
     </div>
+    <sc-if value="{{ cartFull }}" hint-placeholder-val="{{ true }}">
     <div style="flex:0 0 auto;border-top:1px solid var(--line);background:#FFFFFF;">
       <div style="max-width:480px;margin:0 auto;padding:12px 16px calc(10px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:6px;">
         <sc-if value="{{ noHouse }}" hint-placeholder-val="{{ true }}">
@@ -509,29 +633,30 @@ body{--menu-compact-height:52px;}
         <sc-if value="{{ hasHouse }}" hint-placeholder-val="{{ false }}">
         <a href="{{ waOrder }}" onClick="{{ onSend }}" target="_blank" rel="noopener" data-cta="primary" aria-disabled="{{ sendDisabled }}" style="min-height:56px;padding:8px 20px;border-radius:999px;background:var(--brick);color:#FFFFFF;font-size:16px;font-weight:600;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:10px;text-align:center;opacity:{{ sendOp }};transition:transform 100ms ease-out;" style-hover="color:#FFFFFF;" style-active="background:var(--brick-press);transform:scale(.98);"><svg width="20" height="20" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>{{ sendLabel }}</a>
         </sc-if>
-        <div style="display:flex;justify-content:center;align-items:center;gap:6px;font-size:12px;color:var(--ink-2);min-height:28px;">
+        <div class="m-cart-hint" style="display:flex;justify-content:center;align-items:center;gap:6px;font-size:12px;color:var(--ink-2);min-height:28px;">
           <span>{{ sendHint }}</span><span>·</span><a href="tel:+77018218883" style="color:var(--ink);font-weight:600;text-decoration:none;padding:6px 2px;">{{ t.call }}</a>
         </div>
       </div>
     </div>
+    </sc-if>
   </div>
 </sc-if>
 
 <sc-if value="{{ panelOpen }}" hint-placeholder-val="{{ false }}">
-  <div lang="{{ htmlLang }}" style="position:fixed;inset:0;z-index:var(--z-sheet);display:flex;flex-direction:column;justify-content:flex-end;">
+  <div lang="{{ htmlLang }}" data-sheet style="position:fixed;inset:0;z-index:var(--z-sheet);display:flex;flex-direction:column;justify-content:flex-end;">
     <div onClick="{{ closePanel }}" style="position:absolute;inset:0;background:rgba(0,0,0,.45);opacity:{{ panelFade }};transition:opacity 200ms ease-out;"></div>
-    <div role="dialog" aria-modal="true" onTouchStart="{{ dragStart }}" onTouchMove="{{ dragMove }}" onTouchEnd="{{ dragEnd }}" style="position:relative;width:100%;max-width:480px;margin:0 auto;height:{{ panelH }};max-height:calc(100dvh - 24px);display:flex;flex-direction:column;background:#FFFFFF;border-radius:24px 24px 0 0;overflow:hidden;transform:{{ panelTf }};transition:{{ panelTrans }};">
-      <div style="position:absolute;top:8px;left:0;right:0;display:flex;justify-content:center;z-index:3;pointer-events:none;"><span style="width:36px;height:5px;border-radius:5px;background:{{ grabberBg }};"></span></div>
+    <div role="dialog" aria-modal="true" data-panel="{{ panelType }}" onTouchStart="{{ dragStart }}" onTouchMove="{{ dragMove }}" onTouchEnd="{{ dragEnd }}" style="position:relative;width:100%;max-width:480px;margin:0 auto;height:{{ panelH }};max-height:calc(100dvh - 24px);display:flex;flex-direction:column;background:#FFFFFF;border-radius:24px 24px 0 0;overflow:hidden;opacity:{{ panelOp }};transform:{{ panelTf }};transition:{{ panelTrans }};">
+      <div class="m-grabber" style="position:absolute;top:8px;left:0;right:0;display:flex;justify-content:center;z-index:3;pointer-events:none;"><span style="width:36px;height:5px;border-radius:5px;background:{{ grabberBg }};"></span></div>
 
       <sc-if value="{{ isItemPanel }}" hint-placeholder-val="{{ false }}">
-        <div data-panel-scroll style="flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 16px 20px;">
-          <div style="position:relative;width:calc(100% + 32px);margin:0 -16px;aspect-ratio:4/3;overflow:hidden;background:var(--surface);">
+        <div data-panel-scroll class="m-item-scroll" style="flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 16px 20px;">
+          <div class="m-item-photo" style="position:relative;width:calc(100% + 32px);margin:0 -16px;aspect-ratio:4/3;overflow:hidden;background:var(--surface);">
             <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;"><img src="assets/mark-navy.png" alt="" style="width:56px;opacity:.2;"></div>
             <div style="position:absolute;inset:0;background-image:url({{ sh.img }});background-size:cover;background-position:center;filter:{{ sh.filter }};"></div>
             <button onClick="{{ closePanel }}" aria-label="{{ t.close }}" style="position:absolute;top:14px;right:12px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;"><span style="width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.85);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:var(--shadow-1);display:flex;align-items:center;justify-content:center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0A2F4F" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg></span></button>
           </div>
           <sc-if value="{{ sh.hasBadges }}" hint-placeholder-val="{{ false }}">
-            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;">
+            <div class="m-item-badges" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;">
               <sc-for list="{{ sh.badges }}" as="bd" hint-placeholder-count="0"><span style="height:26px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;background:var(--surface);color:{{ bd.fg }};"><sc-if value="{{ bd.dot }}" hint-placeholder-val="{{ false }}"><span style="width:6px;height:6px;border-radius:50%;background:var(--brick);"></span></sc-if><sc-if value="{{ bd.clock }}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></sc-if>{{ bd.text }}</span></sc-for>
             </div>
           </sc-if>
@@ -591,7 +716,7 @@ body{--menu-compact-height:52px;}
             </div>
           </sc-if>
         </div>
-        <div style="flex:0 0 auto;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#FFFFFF;">
+        <div class="m-item-foot" style="flex:0 0 auto;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#FFFFFF;">
           <sc-if value="{{ sh.avail }}" hint-placeholder-val="{{ true }}">
             <div style="display:flex;align-items:center;gap:10px;">
               <div style="display:flex;align-items:center;justify-content:space-between;width:112px;height:52px;border-radius:999px;background:var(--surface);flex:0 0 auto;">
@@ -614,7 +739,7 @@ body{--menu-compact-height:52px;}
             <h3 style="flex:1;font-family:var(--font-head);font-weight:600;font-size:28px;letter-spacing:.04em;text-transform:uppercase;line-height:1.05;margin:0;">{{ t.chooseHouse }}</h3>
             <button onClick="{{ closePanel }}" aria-label="{{ t.close }}" style="width:44px;height:44px;border-radius:50%;background:var(--surface);display:flex;align-items:center;justify-content:center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0A2F4F" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
           </div>
-          <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px;">
+          <div class="m-house-grid" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px;">
             <sc-for list="{{ houseCards }}" as="h" hint-placeholder-count="8">
               <button onClick="{{ h.pick }}" aria-disabled="{{ h.disabled }}" aria-label="{{ h.aria }}" style="position:relative;aspect-ratio:1/1;border-radius:18px;overflow:hidden;background:var(--cocoa);text-align:left;display:block;width:100%;opacity:{{ h.op }};filter:{{ h.filter }};cursor:{{ h.cursor }};box-shadow:{{ h.ring }};transition:transform 100ms ease-out;" style-active="transform:scale(.97);">
                 <div style="position:absolute;inset:0;background-image:url({{ h.img }});background-size:cover;background-position:center;"></div>
@@ -936,8 +1061,12 @@ function linkedBookingRef(){
 const plain=s=>s.normalize('NFC').replace(/[\uFE0F\u200B-\u200D]/g,'').replace(/[\u00A0\u202F]/g,' ');
 const ceil15=ms=>Math.ceil(ms/STEP)*STEP;
 
+// Те же условия, что в @media в стилях
+const MQ_TAB='(min-width:600px) and (min-height:500px)',MQ_WIDE='(min-width:1200px) and (min-height:500px)';
+const mq=m=>{try{return window.matchMedia(m).matches;}catch(e){return false;}};
+
 class Component extends DCLogic {
-  state=(()=>{const h=initHouse();const v=ls.get(LS_VIEW);return {lang:detectLang(),houseId:h,screen:'menu',pickSel:null,pickFade:false,q:'',qFocus:false,view:v==='grid'?'grid':'list',cart:loadCart(),comment:'',guest:'',when:'ready',slotMs:null,shifted:null,active:SUBS[0].id,showUp:false,compactPinned:false,panel:null,panelIn:false,drag:0,dragging:false,cartOpen:false,cartIn:false,swiped:null,bIdx:0,fine:false,edges:{},toast:null,svcShown:false,bump:0,pending:null,thanks:null,orders:loadOrders(),tick:0};})();
+  state=(()=>{const h=initHouse();const v=ls.get(LS_VIEW);return {lang:detectLang(),houseId:h,screen:'menu',pickSel:null,pickFade:false,q:'',qFocus:false,view:v==='grid'?'grid':'list',cart:loadCart(),comment:'',guest:'',when:'ready',slotMs:null,shifted:null,active:SUBS[0].id,showUp:false,compactPinned:false,panel:null,panelIn:false,drag:0,dragging:false,cartOpen:false,cartIn:false,swiped:null,bIdx:0,fine:false,edges:{},toast:null,svcShown:false,bump:0,pending:null,thanks:null,orders:loadOrders(),tick:0,tab:mq(MQ_TAB),wide:mq(MQ_WIDE)};})();
   savedCart=this.state.cart;
   lockUntil=0;bannerPause=0;
 
@@ -952,7 +1081,7 @@ class Component extends DCLogic {
     try{this._mq=window.matchMedia('(hover:hover) and (pointer:fine)');this._mq.addEventListener&&this._mq.addEventListener('change',this.onResize);}catch(e){}
     this.onResize();
     this._auto=setInterval(()=>{const s=this.state;if(s.screen!=='menu'||s.panel||s.cartOpen||s.q||Date.now()<this.bannerPause)return;this.bannerGo(s.bIdx+1,true);},5000);
-    this._min=setInterval(()=>{if(this.state.cartOpen)this.setState(s=>({tick:s.tick+1}));},60000);
+    this._min=setInterval(()=>{if(this.state.cartOpen||this.state.wide)this.setState(s=>({tick:s.tick+1}));},60000);
   }
   componentDidUpdate(){
     if(this.state.cart!==this.savedCart){
@@ -968,7 +1097,7 @@ class Component extends DCLogic {
     document.removeEventListener('mousedown',this.onMD);document.removeEventListener('click',this.onClickCap,true);
     clearInterval(this._auto);clearInterval(this._min);document.body.style.overflow='';
   }
-  onResize=()=>{const fine=!!(this._mq&&this._mq.matches);if(fine!==this.state.fine)this.setState({fine});this.updateEdges();this.onScroll();};
+  onResize=()=>{const fine=!!(this._mq&&this._mq.matches);if(fine!==this.state.fine)this.setState({fine});const tab=mq(MQ_TAB),wide=mq(MQ_WIDE);if(tab!==this.state.tab||wide!==this.state.wide){if(wide)clearTimeout(this._cc);this.setState(wide?{tab,wide,cartOpen:false,cartIn:false}:{tab,wide},()=>{this.unlockBody();this.onScroll();});}this.updateEdges();this.onScroll();};
   onKey=e=>{if(e.key!=='Escape')return;if(this.state.thanks)this.setState({thanks:null});else if(this.state.panel)this.closePanel();else if(this.state.cartOpen)this.closeCart();};
   onVis=()=>{if(document.visibilityState==='visible'&&this.pending&&!(this.state.panel&&this.state.panel.type==='sent')){clearTimeout(this._pt);this.openPanel('sent');}};
 
@@ -999,7 +1128,7 @@ class Component extends DCLogic {
     // The marker stays in the document flow while the category bar sticks.
     const anchor=document.querySelector('[data-chips-anchor]');
     const header=document.querySelector('[data-compact-header]');
-    const headerHeight=header?.offsetHeight||0;
+    const headerHeight=(s.wide?document.querySelector('[data-desk-header]'):header)?.offsetHeight||0;
     const pinned=!!anchor&&anchor.getBoundingClientRect().top<=headerHeight;
     if(pinned!==s.compactPinned)up.compactPinned=pinned;
 
@@ -1022,6 +1151,7 @@ class Component extends DCLogic {
     el.scrollIntoView({block:'start',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
   };
 
+  goNav=id=>{if(this.state.q)this.setState({q:''},()=>requestAnimationFrame(()=>this.goSub(id)));else this.goSub(id);};
   bannerStep(){const el=document.querySelector('[data-strip="banners"]');const c=el&&el.children[0];return {el,step:c?c.getBoundingClientRect().width+12:332};}
   bannerGo=(i,loop)=>{const {el,step}=this.bannerStep();if(!el)return;const max=Math.max(0,Math.round((el.scrollWidth-el.clientWidth)/step));let k=i;if(k>max)k=loop?0:max;if(k<0)k=loop?max:0;el.scrollTo({left:k*step,behavior:'smooth'});this.setState({bIdx:k});};
   onBannerScroll=e=>{const {step}=this.bannerStep();const k=Math.round(e.currentTarget.scrollLeft/step);if(k!==this.state.bIdx)this.setState({bIdx:k});this.onStripScroll();};
@@ -1069,10 +1199,10 @@ class Component extends DCLogic {
     this.setState({panel:{type,id,qty:1},panelIn:false,drag:0},()=>requestAnimationFrame(()=>requestAnimationFrame(()=>this.setState({panelIn:true}))));};
   closePanel=()=>{this.setState({panelIn:false,drag:0,dragging:false});clearTimeout(this._pc);this._pc=setTimeout(()=>{this.setState({panel:null},()=>this.unlockBody());},300);};
   dragStart=e=>{const P=this.state.panel;const sc=document.querySelector(P&&P.type==='orders'&&P.id?'[data-panel-scroll2]':'[data-panel-scroll]');this._ty=e.touches[0].clientY;this._tt0=Date.now();this._tOk=!sc||sc.scrollTop<=0;};
-  dragMove=e=>{if(!this._tOk)return;const dy=e.touches[0].clientY-this._ty;if(dy>0)this.setState({drag:dy,dragging:true});};
+  dragMove=e=>{if(!this._tOk||this.state.tab)return;const dy=e.touches[0].clientY-this._ty;if(dy>0)this.setState({drag:dy,dragging:true});};
   dragEnd=()=>{const d=this.state.drag,v=d/Math.max(1,Date.now()-this._tt0);if(d>120||(d>30&&v>0.6))this.closePanel();else this.setState({drag:0,dragging:false});};
 
-  openCart=()=>{if(!Object.keys(this.state.cart).length)return;this.lockBody();clearTimeout(this._cc);this.setState({cartOpen:true,cartIn:false},()=>requestAnimationFrame(()=>requestAnimationFrame(()=>this.setState({cartIn:true}))));};
+  openCart=()=>{if(this.state.wide||!Object.keys(this.state.cart).length)return;this.lockBody();clearTimeout(this._cc);this.setState({cartOpen:true,cartIn:false},()=>requestAnimationFrame(()=>requestAnimationFrame(()=>this.setState({cartIn:true}))));};
   closeCart=()=>{this.setState({cartIn:false});clearTimeout(this._cc);this._cc=setTimeout(()=>{this.setState({cartOpen:false,swiped:null},()=>this.unlockBody());},300);};
 
   lead(){let m=0,it=null;Object.keys(this.state.cart).forEach(id=>{const x=BY_ID[id];if(x&&x.prep>m){m=x.prep;it=x;}});return {lead:Math.max(30,m),maxPrep:m,maxItem:it};}
@@ -1106,7 +1236,7 @@ class Component extends DCLogic {
     const n=this.state.cart[it.id]||0,un=this.isUn(it),name=it.name[L],desc=it.desc[L],rent=SUB[it.sub].kind==='rent';
     let parts=[{t:name,fw:'500',c:NAVY}];
     if(q){const i=name.toLowerCase().indexOf(q);if(i>=0)parts=[{t:name.slice(0,i),fw:'500',c:NAVY},{t:name.slice(i,i+q.length),fw:'700',c:BRICK},{t:name.slice(i+q.length),fw:'500',c:NAVY}].filter(p=>p.t);}
-    return {id:it.id,img:it.img||'',name,parts,desc,hasDesc:!!desc,portion:portionText(it,L),hasPortion:!!portionText(it,L),priceText:fmt(it.price),unit:rent?t.perVisit:(it.badge==='serves'?t.serves:''),hasUnit:rent||it.badge==='serves',
+    return {id:it.id,img:it.img||'',name,parts,desc,hasDesc:!!desc,portion:portionText(it,L),hasPortion:!!portionText(it,L),gridPortion:this.state.wide&&!!portionText(it,L),priceText:fmt(it.price),unit:rent?t.perVisit:(it.badge==='serves'?t.serves:''),hasUnit:rent||it.badge==='serves',
       op:un?'0.5':'1',filter:un?'grayscale(1)':'none',badges:this.badges(it,t,L,rec),showAdd:!un&&!n,showCounter:!un&&n>0,qty:n,addLabel:t.add+': '+name,
       inc:e=>{e&&e.stopPropagation();this.add(it.id);},dec:e=>{e&&e.stopPropagation();this.dec(it.id);},
       open:()=>this.openPanel('item',it.id),key:e=>{if(e.target!==e.currentTarget)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();this.openPanel('item',it.id);}}};
@@ -1174,6 +1304,9 @@ class Component extends DCLogic {
     const popular=POPULAR.map(id=>BY_ID[id]).filter(i=>i&&this.visible(i)).map(i=>this.row(i,t,L,false));
     const activeChip=activeSub.chip||activeSub.id;
     const chips=displayedSections.filter(x=>!x.chip).map(x=>{const on=activeChip===x.id;return {id:x.id,name:x.name[L],current:on?'true':'false',bg:on?NAVY:SURF,fg:on?'#FFFFFF':NAVY,go:()=>this.goSub(x.id)};});
+
+    const sideNav=CAT_ORDER.map(cat=>{const subs=displayedSections.filter(x=>x.cat===cat&&!x.chip).map(x=>({name:x.name[L],current:activeChip===x.id?'true':'false',go:()=>this.goNav(x.id)}));
+      return {title:CATS[cat].name[L],hasTitle:subs.length>1||(subs.length===1&&subs[0].name!==CATS[cat].name[L]),subs};}).filter(g=>g.subs.length);
 
     let prevCat=null;
     const sections=displayedSections.map(x=>{let its=items.filter(i=>i.sub===x.id);if(x.id==='steam'&&recId)its=[...its.filter(i=>i.id===recId),...its.filter(i=>i.id!==recId)];
@@ -1255,20 +1388,24 @@ class Component extends DCLogic {
       openHouse:()=>this.openPanel('house'),hasOrders:s.orders.length>0,openOrders:()=>this.openPanel('orders'),
       waHost:wa((lang==='KZ'?'Сәлеметсіз бе! SHIPÁ мәзірінен жазып отырмын.':lang==='EN'?'Hello! I am contacting you from the SHIPÁ menu.':'Здравствуйте! Пишу из меню SHIPÁ.')+(house?` ${lang==='KZ'?'Үй':lang==='EN'?'House':'Дом'} ${house.n} · ${house.name[L]}`:'')),
       banners,bannerDots,onBannerScroll:this.onBannerScroll,pauseBanners:this.pauseBanners,bannerKey:this.bannerKey,onStripScroll:this.onStripScroll,
-      tiles,popular,chips,sections,isList:s.view==='list',isGrid:s.view==='grid',viewLabel:s.view==='list'?t.viewGrid:t.viewList,
+      tiles,popular,chips,sections,isList:s.view==='list'&&!s.wide,isGrid:s.view==='grid'||s.wide,viewLabel:s.view==='list'?t.viewGrid:t.viewList,
       toggleView:()=>this.setState(st=>{const v=st.view==='list'?'grid':'list';ls.set(LS_VIEW,v);return {view:v};}),
       compactVisibility:s.compactPinned&&!q?'visible':'hidden',
       q:s.q,hasQ:!!q,notQ:!q,results,noResults:!!q&&!results.length,showCancel:s.qFocus||!!q,
       searchBg:s.qFocus?'#FFFFFF':SURF,searchSh:s.qFocus?'inset 0 0 0 1.5px #C15C22, 0 4px 14px rgba(193,92,34,.12)':'none',
       onQ:e=>{this.setState({q:e.target.value});if(!e.target.value)setTimeout(this.onScroll,0);},onQFocus:()=>this.setState({qFocus:true}),onQBlur:()=>setTimeout(()=>this.setState({qFocus:false}),120),
       clearQ:()=>this.setState({q:''}),cancelQ:e=>{e&&e.preventDefault();this.setState({q:'',qFocus:false});const i=document.querySelector('input[type=search]');if(i)i.blur();},
-      count,hasCart:count>0,showCartBar:count>0&&!s.cartOpen,subtotalText:fmt(subtotal),serviceBaseText:fmt(serviceBase),serviceText:fmt(service),hasService:service>0,totalText:fmt(total),openCart:this.openCart,
+      count,hasCart:count>0,showCartBar:count>0&&!s.cartOpen&&!s.wide,subtotalText:fmt(subtotal),serviceBaseText:fmt(serviceBase),serviceText:fmt(service),hasService:service>0,totalText:fmt(total),openCart:this.openCart,
       bumpAnim:s.bump?`bump${s.bump%2} 250ms var(--ease-spring)`:'none',
-      hasToast:!!(toastIt||toastMsg),toastText:toastMsg||(toastIt?`${t.added} · ${toastIt.name[L]}`:''),toastHasImg:!!toastIt,toastPadL:toastIt?'6px':'16px',toastBottom:s.cartOpen?'calc(130px + env(safe-area-inset-bottom))':(count>0?'calc(84px + env(safe-area-inset-bottom))':'calc(20px + env(safe-area-inset-bottom))'),hasPriceNote:!!s.priceNote,toastImg:toastIt?(toastIt.img||''):'',toastSvc:!!(s.toast&&s.toast.svc),
-      padBottom:count>0?'calc(96px + env(safe-area-inset-bottom))':'calc(24px + env(safe-area-inset-bottom))',
+      hasToast:!!(toastIt||toastMsg),toastText:toastMsg||(toastIt?`${t.added} · ${toastIt.name[L]}`:''),toastHasImg:!!toastIt,toastPadL:toastIt?'6px':'16px',toastBottom:s.wide?'20px':s.cartOpen?'calc(130px + env(safe-area-inset-bottom))':(count>0?'calc(84px + env(safe-area-inset-bottom))':'calc(20px + env(safe-area-inset-bottom))'),hasPriceNote:!!s.priceNote,toastImg:toastIt?(toastIt.img||''):'',toastSvc:!!(s.toast&&s.toast.svc),
+      padBottom:count>0&&!s.wide?'calc(96px + env(safe-area-inset-bottom))':'calc(24px + env(safe-area-inset-bottom))',
       showUp:s.showUp,goTop:()=>{this.lockUntil=Date.now()+900;this.setState({active:SUBS[0].id},this.syncChips);window.scrollTo({top:0,behavior:'smooth'});},
 
-      cartOpen:s.cartOpen,cartTf:s.cartIn?'translateY(0)':'translateY(100%)',closeCart:this.closeCart,
+      wide:s.wide,notWide:!s.wide,sideNav,
+      cartOpen:s.cartOpen||(s.wide&&s.screen==='menu'),cartTf:s.wide?'none':s.cartIn?'translateY(0)':s.tab?'translateX(100%)':'translateY(100%)',
+      cartMode:s.wide?'docked':'sheet',cartRole:s.wide?'complementary':'dialog',cartModal:s.wide?'false':'true',cartBackdrop:s.tab&&!s.wide,cartFade:s.cartIn?'1':'0',
+      cartEmpty:s.wide&&!count,cartFull:count>0||!s.wide,
+      cartEmptyTitle:['Заказ пока пуст','Тапсырыс әзірге бос','Your order is empty'][L],cartEmptyText:['Нажмите «+» у блюда, и оно появится здесь','Тағамның жанындағы «+» түймесін басыңыз, ол осында пайда болады','Tap + next to an item and it will appear here'][L],closeCart:this.closeCart,
       askClear:()=>this.openPanel('clear'),doClear:()=>{this._draftOrderRef=null;this.setState({cart:{}});this.closePanel();this.closeCart();},
       whenOpts:[['ready',t.whenReady],['time',t.atTime]].map(([v,l])=>{const on=s.when===v;return {label:l,on:on?'true':'false',bg:on?'#FFFFFF':'transparent',sh:on?'var(--shadow-1)':'none',
         select:()=>this.setState(st=>({when:v,slotMs:v==='time'?(st.slotMs&&st.slotMs>=earliest?st.slotMs:earliest):st.slotMs,shifted:null}))};}),
@@ -1286,7 +1423,8 @@ class Component extends DCLogic {
       panelOpen:!!P,isItemPanel:!!P&&P.type==='item',isHousePanel:!!P&&P.type==='house',isOrdersPanel:!!P&&P.type==='orders',isSentPanel:!!P&&P.type==='sent',isClearPanel:!!P&&P.type==='clear',isRepeatPanel:!!P&&P.type==='repeat',noOrders:!s.orders.length,ordTf:P&&P.type==='orders'&&P.id?'translateX(-50%)':'translateX(0)',ordBack:()=>this.setState(st=>({panel:{...st.panel,id:null}})),od,
       repAdd:()=>{if(repO)this.repeatOrder(repO,'add');},repReplace:()=>{if(repO)this.repeatOrder(repO,'replace');},
       panelH:P&&(P.type==='item'||P.type==='orders')?'calc(100dvh - 24px)':'auto',
-      panelTf:s.panelIn?`translateY(${s.drag}px)`:'translateY(100%)',panelTrans:s.dragging?'none':'transform 300ms cubic-bezier(.22,1,.36,1)',panelFade:s.panelIn?'1':'0',grabberBg:P&&P.type==='item'?'rgba(255,255,255,.85)':'#E2E2E0',
+      panelType:P?P.type:'',panelOp:s.tab&&!s.panelIn?'0':'1',
+      panelTf:s.panelIn?`translateY(${s.drag}px)`:s.tab?'translateY(24px)':'translateY(100%)',panelTrans:s.dragging?'none':'transform 300ms cubic-bezier(.22,1,.36,1),opacity 200ms ease-out',panelFade:s.panelIn?'1':'0',grabberBg:P&&P.type==='item'?'rgba(255,255,255,.85)':'#E2E2E0',
       closePanel:this.closePanel,dragStart:this.dragStart,dragMove:this.dragMove,dragEnd:this.dragEnd,sh,houseCards,orderRows,
 
       sentMeta:pend?`${pend.ref?`${t.order} № ${pend.ref} · `:''}${pendH?`${t.house} ${pendH.n} · ${pendH.name[0]} · `:''}${fmt(pend.total)}`:'',
